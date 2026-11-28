@@ -6,7 +6,15 @@
     <atom:link href="https://emergenz.art/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Neue Texte, Würdigungen und Begriffe zu Emergenz, Kipppunkten und Kunst.</description>
     <language>de</language>
-    <lastBuildDate>Fri, 27 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Die egoistische Information</title>
+      <link>https://emergenz.art/planetare-emergenz/egoistische-information/</link>
+      <guid isPermaLink="true">https://emergenz.art/planetare-emergenz/egoistische-information/</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 +0100</pubDate>
+      <category>planetare emergenz</category>
+      <description>Neu: die Abteilung Planetare Emergenz mit Thesen und Hintergründen. Als erster Hintergrund-Essay die überarbeitete Herleitung der Planetaren Kognition: warum Thermodynamik, Replikation und Symbiogenese informationsverarbeitende Systeme begünstigen, und was dagegen spricht.</description>
+    </item>
     <item>
       <title>Links</title>
       <link>https://emergenz.art/links/</link>
