@@ -145,6 +145,21 @@
       color: rgba(232,214,186,0.9);
     }
     .sitemap a:hover, .sitemap a:focus-visible { color: rgba(240,224,196,1); }
+    /* ── Zuletzt ergänzt (von _feed/feed.py geschrieben) ── */
+    .neu-kurz {
+      margin-top: clamp(1.8rem,4vh,3rem);
+      padding-top: clamp(1.2rem,2.5vh,2rem);
+      border-top: 0.5px solid rgba(232,224,208,0.12);
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .neu-kurz ul { list-style: none; }
+    .neu-kurz li { line-height: 1.5; margin-bottom: 0.75rem; }
+    .neu-kurz .wann { display: block; font-size: clamp(0.8rem,1.1vw,0.9rem); letter-spacing: 0.12em; color: rgba(232,214,186,0.45); }
+    .neu-kurz .wann .rubrik { color: #b0603a; }
+    .neu-kurz li a { font-size: clamp(1rem,1.5vw,1.15rem); letter-spacing: 0.06em; color: rgba(232,214,186,0.85); text-decoration: none; }
+    .neu-kurz a:hover, .neu-kurz a:focus-visible { color: rgba(240,224,196,1); }
+    .neu-kurz .mehr { margin-top: 0.4rem; font-size: clamp(0.88rem,1.2vw,1rem) !important; letter-spacing: 0.08em; color: rgba(232,214,186,0.5) !important; }
+    .neu-kurz .mehr a { color: rgba(232,214,186,0.7); text-decoration: none; border-bottom: 0.5px solid rgba(232,214,186,0.3); }
   </style>
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -167,6 +182,19 @@
       <p><strong>Art</strong> — weil manche Dinge sich nicht erklären lassen, sondern nur zeigen. Mathematische Animationen, die emergente Prozesse sichtbar machen: atmende Kreise, pulsierende Schwärme, Muster die aus Regeln entstehen und vergehen. Das Verstehen beginnt manchmal im Auge, nicht im Kopf.</p>
 
       <p class="coda">Ein künstlerisch-wissenschaftlicher Versuch, Emergenz nicht nur zu erklären, sondern erfahrbar zu machen.</p>
+
+      <section class="neu-kurz" aria-label="Zuletzt ergänzt">
+        <div class="sitemap-title">zuletzt ergänzt</div>
+<!-- NEU-START -->
+        <ul>
+          <li><span class="wann"><span class="rubrik">nachschlagen</span> · <time datetime="2026-11-27">27. November 2026</time></span><a href="/links/">Links</a></li>
+          <li><span class="wann"><span class="rubrik">punkt</span> · <time datetime="2026-11-22">22. November 2026</time></span><a href="/punkt/cop31/">Der Text, den es nicht gibt</a></li>
+          <li><span class="wann"><span class="rubrik">punkt</span> · <time datetime="2026-11-21">21. November 2026</time></span><a href="https://planet.emergenz.art/">planet.emergenz.art</a></li>
+          <li><span class="wann"><span class="rubrik">punkt</span> · <time datetime="2026-11-08">8. November 2026</time></span><a href="/punkt/kippt-hier-etwas/">Kippt hier etwas?</a></li>
+        </ul>
+<!-- NEU-ENDE -->
+        <p class="mehr"><a href="/neu/">alle ergänzungen</a> · <a href="/neu/#feed">rss-feed</a> · <a href="https://kipppunkte.substack.com/" target="_blank" rel="noopener">newsletter kipppunkte</a></p>
+      </section>
 
       <nav class="sitemap" aria-label="Übersicht aller Seiten">
         <div class="sitemap-title">übersicht</div>

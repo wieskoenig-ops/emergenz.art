@@ -1,6 +1,7 @@
 """Erzeugt aus _feed/eintraege.json (neueste zuerst):
   - /feed.xml      den RSS-Feed für Feedreader
   - /neu/index.html die Seite „Neues auf emergenz.art“ (zuletzt ergänzt)
+  - die vier neuesten Einträge auf /ueber/ (zwischen NEU-START und NEU-ENDE)
 Neue Texte oben in eintraege.json eintragen, dann: python3 _feed/feed.py
 Der Ordner _feed wird von GitHub Pages (Jekyll) nicht ausgeliefert."""
 import json, os
@@ -69,5 +70,18 @@ vorlage = open(os.path.join(ROOT, '_feed', 'neu-vorlage.html'), encoding='utf-8'
 os.makedirs(os.path.join(ROOT, 'neu'), exist_ok=True)
 open(os.path.join(ROOT, 'neu', 'index.html'), 'w', encoding='utf-8').write(
     vorlage.replace('{{EINTRAEGE}}', '\n'.join(li)))
+
+# Über-Seite: die vier neuesten
+import re
+kurz = ['        <ul>']
+for e in eintraege[:4]:
+    kurz.append(f'''          <li><span class="wann"><span class="rubrik">{html_escape(e['rubrik'])}</span> · <time datetime="{e['datum']}">{deutsch(e['datum'])}</time></span><a href="{e['url']}">{html_escape(e['titel'])}</a></li>''')
+kurz.append('        </ul>')
+ueber_pfad = os.path.join(ROOT, 'ueber', 'index.html')
+ueber = open(ueber_pfad, encoding='utf-8').read()
+ueber, n = re.subn(r'<!-- NEU-START -->.*?<!-- NEU-ENDE -->',
+                   lambda m: '<!-- NEU-START -->\n' + '\n'.join(kurz) + '\n<!-- NEU-ENDE -->', ueber, flags=re.S)
+assert n == 1, 'Markierung NEU-START/NEU-ENDE auf /ueber/ fehlt'
+open(ueber_pfad, 'w', encoding='utf-8').write(ueber)
 
 print(f'{len(items)} Einträge, neuester {eintraege[0]["datum"]}: feed.xml und neu/index.html geschrieben')
