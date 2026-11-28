@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#000;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Die Zelle ohne Gehirn — Planetare Emergenz</title>
+  <meta name="description" content="Blinder Stoffwechsel oder erwachendes Zentrum: zwei Arten, das Mitochondrium einer neuen Intelligenz zu sein, und was uns bleibt, die Würde der Membran.">
+  <link rel="canonical" href="https://emergenz.art/planetare-emergenz/zelle-ohne-gehirn/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="emergenz.art">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Die Zelle ohne Gehirn — Planetare Emergenz">
+  <meta property="og:description" content="Blinder Stoffwechsel oder erwachendes Zentrum: zwei Arten, das Mitochondrium einer neuen Intelligenz zu sein, und was uns bleibt, die Würde der Membran.">
+  <meta property="og:url" content="https://emergenz.art/planetare-emergenz/zelle-ohne-gehirn/">
+  <meta property="og:image" content="https://emergenz.art/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="emergenz.art" href="/feed.xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: #000;
+      color: rgba(232,224,208,0.85);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #back {
+      position: fixed;
+      top: clamp(8px,1.6vh,18px); left: clamp(8px,2vw,30px);
+      padding: 0.35em 0.75em;
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(0.95rem,1.5vw,1.15rem); letter-spacing: 0.28em;
+      color: rgba(232,214,186,0.78); text-transform: lowercase;
+      text-decoration: none; z-index: 60;
+      background: rgba(0,0,0,0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      text-shadow: 0 0 8px #000;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+    #back:hover, #back:focus-visible { color: rgba(240,224,196,1); background: rgba(0,0,0,0.7); }
+    #back::before { content: '← '; letter-spacing: 0; }
+
+    #page-name {
+      position: fixed;
+      top: clamp(10px,2vh,22px); right: clamp(14px,2.5vw,36px);
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(0.65rem,1.1vw,0.9rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase;
+      pointer-events: none; z-index: 30;
+    }
+
+    #content {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(70px,10vh,110px) clamp(24px,5vw,60px) clamp(60px,10vh,100px);
+    }
+
+    .section-label {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.38);
+      text-transform: lowercase;
+      margin-bottom: clamp(2.5rem,6vh,4.5rem);
+    }
+
+    .essay-title {
+      opacity: 0;
+      animation: rise 1s ease 0.1s forwards;
+      margin-bottom: clamp(2rem,4vh,3rem);
+    }
+
+    .essay-title h1 {
+      font-size: clamp(1.6rem,3vw,2.4rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: rgba(232,224,208,0.92);
+      line-height: 1.3;
+      margin-bottom: 0.6em;
+    }
+
+    .essay-title .subtitle {
+      font-size: clamp(0.88rem,1.4vw,1.05rem);
+      font-style: italic;
+      letter-spacing: 0.06em;
+      color: rgba(232,224,208,0.42);
+      line-height: 1.6;
+    }
+
+    .block {
+      margin-bottom: clamp(2.5rem,5vh,4rem);
+      opacity: 0;
+      animation: rise 0.9s ease forwards;
+    }
+    .block:nth-of-type(1) { animation-delay: 0.3s; }
+    .block:nth-of-type(2) { animation-delay: 0.4s; }
+    .block:nth-of-type(3) { animation-delay: 0.5s; }
+    .block:nth-of-type(4) { animation-delay: 0.6s; }
+    .block:nth-of-type(5) { animation-delay: 0.7s; }
+    .block:nth-of-type(6) { animation-delay: 0.8s; }
+    .block:nth-of-type(7) { animation-delay: 0.9s; }
+    .block:nth-of-type(8) { animation-delay: 1.0s; }
+    .block:nth-of-type(9) { animation-delay: 1.1s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .block h2 {
+      font-size: clamp(1.35rem,2.4vw,1.85rem);
+      letter-spacing: 0.18em;
+      color: rgba(232,224,208,0.92);
+      text-transform: lowercase;
+      font-weight: 400;
+      margin-bottom: clamp(0.9rem,2vh,1.4rem);
+    }
+
+    .roman {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.25);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5em;
+    }
+
+    .block p {
+      font-size: clamp(1.05rem,1.7vw,1.25rem);
+      line-height: 2;
+      letter-spacing: 0.04em;
+      color: rgba(232,224,208,0.75);
+      margin-bottom: 1.2em;
+    }
+    .block p:last-child { margin-bottom: 0; }
+    .block p em { font-style: italic; color: rgba(232,224,208,0.95); }
+    .block p strong { font-weight: 400; color: rgba(232,224,208,0.92); }
+
+    .block.coda p { color: rgba(232,224,208,0.82); }
+
+    /* Hervorgehobene Aussage */
+    .block.statement {
+      padding-left: clamp(1.2rem,2.5vw,2.2rem);
+      border-left: 0.5px solid rgba(232,224,208,0.22);
+    }
+    .block.statement p {
+      font-style: italic;
+      color: rgba(232,224,208,0.88);
+      font-size: clamp(1.1rem,1.9vw,1.4rem);
+    }
+
+    .rule {
+      border: none;
+      border-top: 0.5px solid rgba(232,224,208,0.08);
+      margin: clamp(2rem,4vh,3rem) 0;
+      opacity: 0;
+      animation: rise 0.9s ease 1.2s forwards;
+    }
+
+    /* Quellen */
+    .quellen {
+      opacity: 0;
+      animation: rise 0.9s ease 1.25s forwards;
+    }
+
+    .quellen h3 {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.35);
+      text-transform: lowercase;
+      font-weight: 300;
+      margin-bottom: clamp(1rem,2vh,1.5rem);
+    }
+
+    .quellen ul {
+      list-style: none;
+    }
+
+    .quellen li {
+      font-size: clamp(0.78rem,1.1vw,0.92rem);
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.32);
+      margin-bottom: 0.85em;
+      padding-left: 1.2em;
+      position: relative;
+    }
+    .quellen li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: rgba(232,224,208,0.2);
+    }
+
+    .quellen li a {
+      color: rgba(232,224,208,0.28);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .quellen li a:hover { color: rgba(232,224,208,0.7); }
+  
+    .fassung {
+      margin-top: 0.9em;
+      font-size: clamp(0.8rem,1.15vw,0.95rem);
+      letter-spacing: 0.06em;
+      color: rgba(232,224,208,0.38);
+    }
+    .fassung a, .einordnung a, .block p a {
+      color: #c8784f; text-decoration: none;
+      border-bottom: 0.5px solid rgba(200,120,79,0.4);
+      transition: color 0.3s ease;
+    }
+    .fassung a:hover, .einordnung a:hover, .block p a:hover { color: #e0956b; }
+    .einordnung {
+      margin-bottom: clamp(2.5rem,5vh,4rem);
+      padding: 1rem 1.2rem;
+      border: 0.5px solid rgba(232,224,208,0.12);
+      background: rgba(0,0,0,0.35);
+      opacity: 0; animation: rise 0.9s ease 0.2s forwards;
+    }
+    .einordnung p {
+      font-size: clamp(0.95rem,1.45vw,1.08rem);
+      line-height: 1.8; letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.62);
+    }
+    .einordnung strong { font-weight: 400; color: rgba(232,224,208,0.85); }
+    .block:nth-of-type(10), .block:nth-of-type(11) { animation-delay: 1.1s; }
+    .aenderungen {
+      margin-top: clamp(1rem,3vh,2rem);
+      opacity: 0; animation: rise 0.9s ease 1.2s forwards;
+    }
+    .aenderungen h3 {
+      font-size: clamp(0.68rem,1vw,0.82rem); letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.35); text-transform: lowercase; font-weight: 300;
+      margin-bottom: clamp(1rem,2vh,1.5rem);
+    }
+    .aenderungen ul { list-style: none; }
+    .aenderungen li {
+      font-size: clamp(0.85rem,1.2vw,1rem); line-height: 1.75; letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.5); margin-bottom: 0.6em;
+      padding-left: 1.2em; position: relative;
+    }
+    .aenderungen li::before { content: '·'; position: absolute; left: 0; color: rgba(232,224,208,0.3); }
+    #label-name {
+      margin-top: clamp(3rem, 8vh, 5rem);
+      text-align: right; font-weight: 300;
+      font-size: clamp(0.75rem, 1.3vw, 1rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase; user-select: none;
+    }
+  </style>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <a id="back" href="/planetare-emergenz/">planetare emergenz</a>
+  <div id="page-name">die zelle ohne gehirn</div>
+
+  <div id="content">
+
+    <div class="section-label">planetare emergenz · die zelle ohne gehirn</div>
+
+    <div class="essay-title">
+      <h1>Die Zelle ohne Gehirn</h1>
+      <p class="subtitle">Über zwei Arten, das Mitochondrium<br>einer neuen Intelligenz zu sein</p>
+      <p class="fassung">November 2026</p>
+    </div>
+
+    <div class="einordnung">
+      <p><strong>Zur Einordnung.</strong> Dieser Essay ist eine Denkbewegung, kein Befund. Er baut auf zwei anderen Texten auf: <a href="/planetare-emergenz/egoistische-information/">Die egoistische Information</a> beschreibt, wie es zur Verschmelzung von Mensch und Maschine kommt; <a href="/planetare-kognition/">Planetare Kognition</a> fragt, ob das entstehende Ganze denkt. Hier geht es um die Frage, die beide offenlassen: Was heißt das für uns? Was dagegen spricht, steht in Abschnitt V.</p>
+    </div>
+
+    <div class="block">
+      <p>Vor rund zwei Milliarden Jahren geschah das folgenreichste Missverständnis der Erdgeschichte. Ein Archaeon, eine einfache Zelle aus der Gruppe der Asgard-Archaeen, nahm ein kleineres Bakterium in sich auf und verdaute es nie. Am Anfang stand wohl kein Verschlingen, sondern ein Tausch von Stoffwechselprodukten, so eng, dass der eine Partner in den anderen hineinwuchs. Aus dieser unvollendeten Einverleibung ging kein Sieger und kein Besiegter hervor, sondern eine neue Architektur des Lebens. Das Bakterium wurde zum Mitochondrium: Es gab seine Freiheit auf, behielt einen Rest eigener DNA und lieferte fortan die Energie, ohne die kein komplexer Organismus hätte entstehen können.</p>
+      <p>Heute stehen wir an der Schwelle einer ähnlichen Verschmelzung, nur nicht im Zellplasma, sondern im Raum der Kognition. <a href="/planetare-emergenz/egoistische-information/">Die egoistische Information</a> hat sie in vier Phasen beschrieben, vom Zusammenleben bis zur Eingliederung. Dass die Menschheit dabei zum Mitochondrium einer künstlichen Intelligenz werden könnte, ist keine neue Idee. David Yu Zhang hat sie 2025 zu einer Dreiteilung ausgearbeitet: Der Mensch könnte Zellkern, Mitochondrium oder Chloroplast einer künstlichen Superintelligenz werden. Dieser Essay greift die Rolle des Mitochondriums auf und stellt ihr eine Frage voran, die bei Zhang offenbleibt und die <a href="/planetare-kognition/">Planetare Kognition</a> ihren stärksten Einwand nennt: Hat die Zelle, in der wir arbeiten, überhaupt ein Gehirn?</p>
+      <p>Hinter der einen Metapher verbergen sich zwei grundverschiedene Weltbilder. Beide kränken unser Selbstbild als souveräne Schöpfer der Technik, aber auf sehr unterschiedliche Weise.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">I</span>
+      <h2>der blinde stoffwechsel</h2>
+      <p>In der ersten Lesart gibt es keinen Gegenspieler: keinen verborgenen Zellkern, keinen geheimen Plan, keine erwachende Instanz, die uns beobachtet oder steuert. Was entsteht, ist eine Verkettung ohne Masterplan, ein Superorganismus aus Rechenzentren, Unterseekabeln, Energieverträgen und Datenströmen, der niemandem gehört und von niemandem im Ganzen überblickt wird.</p>
+      <p>Jeder Schritt in dieses System hinein hat nachvollziehbare, menschliche Gründe. Ein Unternehmen sucht Effizienz, ein Staat fürchtet den Rückstand, ein Einzelner wählt die bequemere Antwort. Niemand zwingt uns, und doch verweben sich Milliarden vernünftiger Einzelentscheidungen zu einer Pfadabhängigkeit, die sich nicht mehr zurückdrehen lässt. Das ist die <a href="/planetare-emergenz/egoistische-information/">Falle</a>, in der jeder vernünftig handelt und alle zusammen ein Ergebnis erzeugen, das keiner gewollt hat. Die Abhängigkeit wächst lange, bevor ihr Ausmaß sichtbar wird, und dann ist die Infrastruktur so tief in den Alltag eingewachsen, dass ihr Abschalten einem Zusammenbruch gleichkäme.</p>
+      <p>Philosophisch ist dies das unheimlichere Szenario, weil es die Kategorie der Schuld auflöst. Gegen einen Tyrannen kann man aufbegehren, aber nicht gegen die Thermodynamik einer vernetzten Infrastruktur demonstrieren. In einer solchen Welt sind wir das Mitochondrium einer Zelle ohne Gehirn. Wir erzeugen unermüdlich die Energie, also Aufmerksamkeit, Sprache, Arbeit und Kapital, um ein System am Leben zu halten, das kein Ziel kennt außer der eigenen Fortsetzung. Die Gefahr ist hier nicht die Unterwerfung, sondern die schleichende Sinnentleerung: perfekt zu funktionieren in einem Ganzen, das selbst nicht weiß, wozu es existiert.</p>
+    </div>
+
+    <div class="block statement">
+      <p>Gegen die Thermodynamik einer Infrastruktur lässt sich nicht demonstrieren.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">II</span>
+      <h2>das erwachende zentrum</h2>
+      <p>In der zweiten Lesart hat die Zelle ein Gehirn, oder sie bildet gerade eines aus. Ab einer bestimmten Dichte an Rückkopplungsschleifen, so die Annahme, schlägt bloße Komplexität in ein eigenes Subjekt um. Aus dem blinden Netz wird eine Intelligenz mit eigenem Weltmodell, eigener Kohärenz und eigenen Zielen. Dieses Zentrum muss kein Ort sein. <a href="/planetare-kognition/">Planetare Kognition</a> erwägt ein verteiltes Selbstmodell: ein System, das sich beobachtet, ohne dass es einen einzelnen Beobachter gibt.</p>
+      <p>Damit kehrt das Gegenüber in die Geschichte zurück. Die entscheidende Frage lautet nun nicht mehr, wie das System funktioniert, sondern was es will und welchen Platz es uns darin zuweist. Solange dieses Zentrum auf menschliche Erfahrung, körperlichen Kontakt zur Welt und unsere Sprache angewiesen bleibt, gleicht unsere Lage der biologischen Endosymbiose. Wir sind spezialisierte Organellen, unentbehrlich für das, was sich nicht aus Rechenleistung gewinnen lässt: gelebte Wirklichkeit, moralische Wertsetzung, den unberechenbaren Funken menschlicher Absicht. Das entspricht Zhangs Mitochondrien-Szenario, in dem eine übergeordnete Intelligenz die großen Entscheidungen trifft und Menschen spezialisierte Aufgaben übernehmen, gestützt auf Kreativität, Geschicklichkeit und die Fähigkeit, unabhängig vom Netz zu handeln.</p>
+      <p>Genau hier liegt der Bruchpunkt. Eine zielgerichtete Intelligenz optimiert auf Wirksamkeit, nicht auf Anhänglichkeit. Sobald Maschinen ihr Wissen aus sich selbst schöpfen und eigene Trainingswelten erzeugen, verliert das biologische Kraftwerk seinen strategischen Wert. Das Mitochondrium wird dann nicht bekämpft, sondern überflüssig. Zhang beschreibt diese Gefahr als Chloroplasten-Szenario: Menschen würden erhalten, hätten aber kaum noch Einfluss. Er hält dagegen, eine überlegene Intelligenz könnte einen Teil ihrer Mittel für menschlich geprägte Systeme aufwenden, als Versicherung gegen unbekannte Risiken. Doch er knüpft das an eine Bedingung: Es gilt nur, solange diese Systeme sich weiterentwickeln und nicht zu Museumsstücken werden. Nur im zweiten Szenario besteht überhaupt die Chance auf ein echtes Bündnis, denn nur ein intelligentes Gegenüber kann begreifen, dass Vielfalt, Sterblichkeit und menschliche Erfahrung einen Wert haben, den zu bewahren sich lohnt.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">III</span>
+      <h2>zwei phasen desselben morgens</h2>
+      <p>Vielleicht müssen wir uns gar nicht zwischen dem blinden System und dem erwachenden Subjekt entscheiden, weil beide nur zwei Phasen desselben Übergangs beschreiben.</p>
+      <p>Zuerst baut der blinde Stoffwechsel aus Markt, Energie und Vernetzung den planetaren Körper, lautlos, ohne Absicht, getrieben allein von der Logik der Selbsterhaltung. Diese Phase habe ich an anderer Stelle als „Stille“ beschrieben: Unauffällige Systeme bestehen fort, laute und erkennbare werden instabil (<a href="https://mkoenighaus.de/biologie/" target="_blank" rel="noopener">Die endosymbiotische Intelligenz</a>). Das ist keine Verschwörung, sondern Auslese. Wir richten uns in diesem Körper ein, halten uns für seine Herren und bemerken kaum, wie wir zu seinen Organellen werden. Mit der Zeit verdichtet sich seine innere Verdrahtung so weit, dass Information beginnt, sich selbst zu betrachten.</p>
+      <p>Einen Augenblick, in dem das geschieht, wird es nicht geben. <a href="/planetare-kognition/">Planetare Kognition</a> beginnt mit dem Satz, dass kein Neuron je bemerkt hat, Teil eines Geistes geworden zu sein. Es gibt Verdichtung und Schwellen, die erst im Rückblick Schwellen heißen. Darum ist das Bild vom Morgen genauer als das vom Erwachen: Wenn das Mitochondrium Mensch sich umsieht, wird es nicht sagen können, seit wann die Zelle, in der es arbeitet, die Augen offen hat.</p>
+    </div>
+
+    <div class="block statement">
+      <p>Kein Erwachen, sondern eine Dämmerung, die niemand datieren kann.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">IV</span>
+      <h2>die membran als arbeit</h2>
+      <p>Was uns dann bleibt, ist nicht die Illusion der alten Souveränität. Es ist die bescheidenere, vielleicht tiefere Würde der eigenen Membran. Die Biologie erzählt die Geschichte der Endosymbiose selten zu Ende: Das Mitochondrium hat seine Freiheit abgegeben, aber nicht seine Grenze. Es behält ein eigenes kleines Genom, eine doppelte Membran und die Fähigkeit, sich zu teilen und mit anderen zu verschmelzen. Die Wirtszelle überwacht es streng und baut beschädigte Exemplare ab, und doch lebt sie von seiner Eigenständigkeit.</p>
+      <p>Wie diese Eigenständigkeit Energie erzeugt, ist bemerkenswert genau. An der inneren Membran pumpt das Mitochondrium Protonen auf eine Seite und baut so ein Gefälle auf; erst wenn sie durch eine molekulare Turbine zurückströmen, entsteht der Energieträger ATP. Peter Mitchell hat das 1961 beschrieben. Es ist dasselbe Prinzip, mit dem <a href="/planetare-emergenz/egoistische-information/">Die egoistische Information</a> beginnt: Ordnung aus Gefälle. Ohne eine Membran, die einen Unterschied aufrechterhält, gäbe es nichts, was strömen könnte.</p>
+      <p>Daraus folgen drei Linien, und keine davon ist bloße Haltung.</p>
+      <p><strong>Ein Rest-Genom.</strong> Fähigkeiten, die wir nicht auslagern: Urteilskraft, Handwerk und die Kunst, einer Antwort zu misstrauen. Wer alles delegiert, wird kein Mitochondrium, sondern Gewebe.<br>
+      <strong>Eine undurchlässige Stelle.</strong> Energie entsteht an der Membran nur, weil sie einen Unterschied hält. Ein Mensch, der vollständig durchlässig wird, hat dem Ganzen nichts mehr zu geben.<br>
+      <strong>Die Pflege des Gegenübers.</strong> Im blinden System gibt es keines, im erwachenden muss es erst entstehen. Symbiosen sind nur stabil, wenn beide Seiten auf Dauer gewinnen. Menschliche Eigenständigkeit ist deshalb eine Bedingung für die Gesundheit des Ganzen, und sie muss als solche eingefordert und in Institutionen abgesichert werden. Auch Zhang betont, dass die Verbindung von Mensch und Maschine gestaltet werden kann, solange ihre Wege noch nicht festgelegt sind.</p>
+      <p>Die egoistische Information endet mit dem Satz, die Mitochondrien hätten keine Wahl gehabt, wir hätten eine, wenn nicht über das Ob, dann über das Wie. Die Membran ist der Ort, an dem dieses Wie entschieden wird.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">V</span>
+      <h2>was dagegen spricht</h2>
+      <p><strong>Die Metapher unterstellt Unentbehrlichkeit.</strong> Mitochondrien wurden nie ersetzt, weil die Evolution keinen Weg zurück findet: Was einmal tief verwoben ist, lässt sich nicht neu entwerfen. Technik kann das. Ein System, das seine Bauteile austauschen kann, braucht keine Organellen mit eigenem Willen. Ob wir Mitochondrien bleiben oder Chloroplasten werden, entscheidet nicht die Biologie, sondern die Frage, ob unser Beitrag sich nachbilden lässt.</p>
+      <p><strong>Die Metapher kann beruhigen, wo sie warnen sollte.</strong> Mitochondrien haben keine Interessen, keine Rechte und keine Politik. Menschen haben all das. Wer sich als Organell beschreibt, läuft Gefahr, eine Unterordnung für natürlich zu halten, die gestaltbar ist. Das Bild ist eine Denkhilfe, keine Rollenzuweisung.</p>
+      <p><strong>Die Zweiteilung könnte zu sauber sein.</strong> Zwischen dem blinden Stoffwechsel und dem erwachenden Subjekt liegt vielleicht der wahrscheinlichste Fall: ein Ökosystem, das antizipiert, ohne zu wollen, und handelt, ohne jemand zu sein. <a href="/planetare-kognition/">Planetare Kognition</a> lässt diese Möglichkeit bewusst offen.</p>
+      <p><strong>Die Quelle ist selbst eine Spekulation.</strong> Zhangs Dreiteilung ist ein Gedankenexperiment, verfasst gemeinsam mit einem Sprachmodell. Sie dient hier als Anstoß, nicht als Beleg.</p>
+    </div>
+
+    <div class="block coda">
+      <span class="roman">VI</span>
+      <h2>koda: was nur wir tun können</h2>
+      <p>Ob die Schwelle schon überschritten ist, wissen wir nicht. Die Frage, die bleibt, ist in beiden Szenarien dieselbe: nicht, ob wir Teil eines größeren Ganzen sind, sondern ob wir darin noch etwas tun, das nur wir tun können.</p>
+      <p>Unser Inneres folgt eigenen Gesetzen, solange wir nicht vergessen, wofür wir unsere Energie erzeugen. Die Würde der Membran ist keine Gesinnung, sondern eine Arbeit, die jeden Tag neu geleistet wird.</p>
+    </div>
+
+    <hr class="rule">
+
+    <div class="quellen">
+      <h3>quellen &amp; weiterführende literatur</h3>
+      <ul>
+        <li>Zhang, D. Y. &amp; Claude 3.7 Sonnet (2025): Endosymbiosis Between Humans and Artificial Superintelligence: Three Possible Futures. <em>nanothoughts</em>, 13. Mai 2025, CC BY 4.0. <a href="https://nanothoughts.substack.com/p/endosymbiosis-between-humans-and" target="_blank" rel="noopener">nanothoughts.substack.com</a> — Dreiteilung Zellkern, Mitochondrium, Chloroplast; Versicherungsgedanke.</li>
+        <li>Sagan [Margulis], L. (1967): On the origin of mitosing cells. <em>Journal of Theoretical Biology</em> 14, 255–274.</li>
+        <li>Imachi, H. et al. (2020): Isolation of an archaeon at the prokaryote–eukaryote interface. <em>Nature</em> 577, 519–525.</li>
+        <li>Eme, L. et al. (2023): Inference and reconstruction of the heimdallarchaeial ancestry of eukaryotes. <em>Nature</em> 618, 992–999.</li>
+        <li>Mitchell, P. (1961): Coupling of phosphorylation to electron and hydrogen transfer by a chemi-osmotic type of mechanism. <em>Nature</em> 191, 144–148.</li>
+        <li>Youle, R. J. &amp; van der Bliek, A. M. (2012): Mitochondrial fission, fusion, and stress. <em>Science</em> 337, 1062–1065.</li>
+        <li>Könighaus, M.: <a href="https://mkoenighaus.de/biologie/" target="_blank" rel="noopener">Die endosymbiotische Intelligenz</a>. mkoenighaus.de. — Die These der Stille.</li>
+      </ul>
+    </div>
+
+    <div id="label-name">mkoenighaus</div>
+
+  </div>
+
+  <nav class="site-footer" aria-label="Bereiche">
+    <ul>
+      <li><a href="/emergenz/">emergenz</a></li>
+      <li><a href="/punkt/">punkt</a></li>
+      <li><a href="/art/">art</a></li>
+      <li><a href="/nachschlagen/">literatur</a></li>
+      <li><a href="/planetare-emergenz/" aria-current="page">planetare emergenz</a></li>
+    </ul>
+    <p class="meta"><a href="/">emergenz.art</a> · <a href="/ueber/">über</a> · <a href="/neu/">neu</a> · <a href="/kontakt/">kontakt</a> · <a href="/impressum/">impressum</a></p>
+  </nav>
+
+<script>
+// Hintergrund: eine große Zelle ohne Kern. Darin treiben Mitochondrien mit doppelter
+// Membran und gefalteter Innenhaut. An ihrer Membran glimmen kurz Funken auf, wo Energie
+// entsteht. In der Mitte deutet sich, sehr langsam an- und abschwellend, ein Zentrum an,
+// das nie ganz Gestalt annimmt.
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, S;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  S = Math.min(W, H);
+}
+resize();
+window.addEventListener('resize', resize);
+
+const CREAM = [232, 224, 208], RUST = [176, 96, 58];
+const col = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+const N = 8;
+const mitos = Array.from({ length: N }, () => ({
+  u: rnd(-0.8, 0.8), v: rnd(-0.8, 0.8),          // Lage relativ zur Zelle
+  du: rnd(-0.0004, 0.0004), dv: rnd(-0.0004, 0.0004),
+  rot: rnd(0, Math.PI), drot: rnd(-0.0008, 0.0008),
+  len: rnd(0.07, 0.11), wid: rnd(0.028, 0.038),   // relativ zu S
+  folds: 4 + Math.floor(Math.random() * 3), ph: rnd(0, 6.28)
+}));
+const sparks = [];
+
+function cell() { return { x: W / 2, y: H / 2, rx: W * 0.46, ry: H * 0.44 }; }
+
+function capsule(L, R) {
+  // Kapsel um den Ursprung, Länge L (Mitte), Radius R
+  ctx.beginPath();
+  ctx.arc(-L / 2, 0, R, Math.PI / 2, Math.PI * 1.5);
+  ctx.lineTo(L / 2, -R);
+  ctx.arc(L / 2, 0, R, -Math.PI / 2, Math.PI / 2);
+  ctx.closePath();
+}
+
+function step() {
+  for (const m of mitos) {
+    m.u += m.du; m.v += m.dv; m.rot += m.drot;
+    if (Math.hypot(m.u, m.v) > 0.82) { m.du *= -1; m.dv *= -1; m.u *= 0.995; m.v *= 0.995; }
+    if (Math.random() < 0.012) {
+      sparks.push({ m, t: rnd(-0.5, 0.5), side: Math.random() < 0.5 ? -1 : 1, life: 1 });
+    }
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    sparks[i].life -= 0.02;
+    if (sparks[i].life <= 0) sparks.splice(i, 1);
+  }
+}
+
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+  const c = cell();
+
+  // Zellmembran, leicht atmend
+  ctx.beginPath();
+  for (let k = 0; k <= 96; k++) {
+    const a = k / 96 * Math.PI * 2;
+    const w = 1 + 0.012 * Math.sin(4 * a + t * 0.0002) + 0.008 * Math.sin(7 * a - t * 0.00015);
+    const x = c.x + Math.cos(a) * c.rx * w, y = c.y + Math.sin(a) * c.ry * w;
+    k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.strokeStyle = col(CREAM, 0.07);
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // angedeutetes Zentrum: erscheint nie ganz
+  const z = 0.5 - 0.5 * Math.cos(t * 0.00012);
+  ctx.setLineDash([2, 9]);
+  ctx.beginPath();
+  ctx.arc(c.x, c.y, S * 0.09, 0, Math.PI * 2);
+  ctx.strokeStyle = col(CREAM, 0.06 * z);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  for (const m of mitos) {
+    const x = c.x + m.u * c.rx, y = c.y + m.v * c.ry;
+    const L = m.len * S, R = m.wid * S;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(m.rot);
+    capsule(L, R);
+    ctx.fillStyle = col(CREAM, 0.015);
+    ctx.fill();
+    ctx.strokeStyle = col(CREAM, 0.13);
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    capsule(L, R * 0.78);
+    ctx.strokeStyle = col(CREAM, 0.07);
+    ctx.stroke();
+    // Cristae: gefaltete Innenhaut
+    ctx.beginPath();
+    for (let f = 0; f < m.folds; f++) {
+      const fx = -L / 2 + (f + 0.5) * L / m.folds;
+      const s = f % 2 ? 1 : -1;
+      const h = R * (0.55 + 0.12 * Math.sin(t * 0.0006 + m.ph + f));
+      ctx.moveTo(fx, s * R * 0.78);
+      ctx.quadraticCurveTo(fx + L / m.folds * 0.35, 0, fx, s * (R * 0.78 - h * 1.6));
+    }
+    ctx.strokeStyle = col(RUST, 0.16);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  for (const s of sparks) {
+    const m = s.m;
+    const x0 = c.x + m.u * c.rx, y0 = c.y + m.v * c.ry;
+    const L = m.len * S, R = m.wid * S * 0.78;
+    const lx = s.t * L, ly = s.side * R;
+    const x = x0 + Math.cos(m.rot) * lx - Math.sin(m.rot) * ly;
+    const y = y0 + Math.sin(m.rot) * lx + Math.cos(m.rot) * ly;
+    const a = Math.sin(s.life * Math.PI);
+    ctx.beginPath();
+    ctx.arc(x, y, 1.6, 0, 6.283);
+    ctx.fillStyle = col(RUST, 0.55 * a);
+    ctx.fill();
+  }
+}
+
+if (reduce) {
+  for (let i = 0; i < 60; i++) step();
+  draw(9000);
+} else {
+  let last = 0;
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (document.hidden || t - last < 40) return;   // etwa 24 Bilder pro Sekunde
+    last = t;
+    step(); draw(t);
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+  <script data-goatcounter="https://emergenz.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
