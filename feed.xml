@@ -6,7 +6,15 @@
     <atom:link href="https://emergenz.art/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Neue Texte, Würdigungen und Begriffe zu Emergenz, Kipppunkten und Kunst.</description>
     <language>de</language>
-    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Technosphäre</title>
+      <link>https://emergenz.art/planetare-emergenz/technosphaere/</link>
+      <guid isPermaLink="true">https://emergenz.art/planetare-emergenz/technosphaere/</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0100</pubDate>
+      <category>planetare emergenz</category>
+      <description>Der Körper, von dem die Planetare Kognition spricht: was die Technosphäre ist, wie ihre Wege sich von der Römerstraße bis in den Orbit verschoben haben, warum sie nicht selbst evolviert, sondern das, was durch sie fließt, und warum sie zugleich selbstständiger und zerbrechlicher wird.</description>
+    </item>
     <item>
       <title>Die Zelle ohne Gehirn</title>
       <link>https://emergenz.art/planetare-emergenz/zelle-ohne-gehirn/</link>
