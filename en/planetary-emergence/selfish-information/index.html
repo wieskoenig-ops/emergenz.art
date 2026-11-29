@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#000;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selfish Information — Planetary Emergence</title>
+  <meta name="description" content="Why physics favours information-processing systems: thermodynamics, replication and symbiogenesis as the derivation of planetary cognition. Version 3.0.">
+  <link rel="canonical" href="https://emergenz.art/en/planetary-emergence/selfish-information/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="emergenz.art">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Selfish Information — Planetary Emergence">
+  <meta property="og:description" content="Why physics favours information-processing systems: thermodynamics, replication and symbiogenesis as the derivation of planetary cognition. Version 3.0.">
+  <meta property="og:url" content="https://emergenz.art/en/planetary-emergence/selfish-information/">
+  <meta property="og:image" content="https://emergenz.art/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" hreflang="de" href="https://emergenz.art/planetare-emergenz/egoistische-information/">
+  <link rel="alternate" hreflang="en" href="https://emergenz.art/en/planetary-emergence/selfish-information/">
+  <link rel="alternate" hreflang="x-default" href="https://emergenz.art/planetare-emergenz/egoistische-information/">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: #000;
+      color: rgba(232,224,208,0.85);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #back {
+      position: fixed;
+      top: clamp(8px,1.6vh,18px); left: clamp(8px,2vw,30px);
+      padding: 0.35em 0.75em;
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(0.95rem,1.5vw,1.15rem); letter-spacing: 0.28em;
+      color: rgba(232,214,186,0.78); text-transform: lowercase;
+      text-decoration: none; z-index: 60;
+      background: rgba(0,0,0,0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      text-shadow: 0 0 8px #000;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+    #back:hover, #back:focus-visible { color: rgba(240,224,196,1); background: rgba(0,0,0,0.7); }
+    #back::before { content: '← '; letter-spacing: 0; }
+
+    #page-name {
+      position: fixed;
+      top: clamp(10px,2vh,22px); right: clamp(14px,2.5vw,36px);
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(0.65rem,1.1vw,0.9rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase;
+      pointer-events: none; z-index: 30;
+    }
+
+    #content {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(70px,10vh,110px) clamp(24px,5vw,60px) clamp(60px,10vh,100px);
+    }
+
+    .section-label {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.38);
+      text-transform: lowercase;
+      margin-bottom: clamp(2.5rem,6vh,4.5rem);
+    }
+
+    .essay-title {
+      opacity: 0;
+      animation: rise 1s ease 0.1s forwards;
+      margin-bottom: clamp(2rem,4vh,3rem);
+    }
+
+    .essay-title h1 {
+      font-size: clamp(1.6rem,3vw,2.4rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: rgba(232,224,208,0.92);
+      line-height: 1.3;
+      margin-bottom: 0.6em;
+    }
+
+    .essay-title .subtitle {
+      font-size: clamp(0.88rem,1.4vw,1.05rem);
+      font-style: italic;
+      letter-spacing: 0.06em;
+      color: rgba(232,224,208,0.42);
+      line-height: 1.6;
+    }
+
+    .block {
+      margin-bottom: clamp(2.5rem,5vh,4rem);
+      opacity: 0;
+      animation: rise 0.9s ease forwards;
+    }
+    .block:nth-of-type(1) { animation-delay: 0.3s; }
+    .block:nth-of-type(2) { animation-delay: 0.4s; }
+    .block:nth-of-type(3) { animation-delay: 0.5s; }
+    .block:nth-of-type(4) { animation-delay: 0.6s; }
+    .block:nth-of-type(5) { animation-delay: 0.7s; }
+    .block:nth-of-type(6) { animation-delay: 0.8s; }
+    .block:nth-of-type(7) { animation-delay: 0.9s; }
+    .block:nth-of-type(8) { animation-delay: 1.0s; }
+    .block:nth-of-type(9) { animation-delay: 1.1s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .block h2 {
+      font-size: clamp(1.35rem,2.4vw,1.85rem);
+      letter-spacing: 0.18em;
+      color: rgba(232,224,208,0.92);
+      text-transform: lowercase;
+      font-weight: 400;
+      margin-bottom: clamp(0.9rem,2vh,1.4rem);
+    }
+
+    .roman {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.25);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5em;
+    }
+
+    .block p {
+      font-size: clamp(1.05rem,1.7vw,1.25rem);
+      line-height: 2;
+      letter-spacing: 0.04em;
+      color: rgba(232,224,208,0.75);
+      margin-bottom: 1.2em;
+    }
+    .block p:last-child { margin-bottom: 0; }
+    .block p em { font-style: italic; color: rgba(232,224,208,0.95); }
+    .block p strong { font-weight: 400; color: rgba(232,224,208,0.92); }
+
+    .block.coda p { color: rgba(232,224,208,0.82); }
+
+    /* Hervorgehobene Aussage */
+    .block.statement {
+      padding-left: clamp(1.2rem,2.5vw,2.2rem);
+      border-left: 0.5px solid rgba(232,224,208,0.22);
+    }
+    .block.statement p {
+      font-style: italic;
+      color: rgba(232,224,208,0.88);
+      font-size: clamp(1.1rem,1.9vw,1.4rem);
+    }
+
+    .rule {
+      border: none;
+      border-top: 0.5px solid rgba(232,224,208,0.08);
+      margin: clamp(2rem,4vh,3rem) 0;
+      opacity: 0;
+      animation: rise 0.9s ease 1.2s forwards;
+    }
+
+    /* Quellen */
+    .quellen {
+      opacity: 0;
+      animation: rise 0.9s ease 1.25s forwards;
+    }
+
+    .quellen h3 {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.35);
+      text-transform: lowercase;
+      font-weight: 300;
+      margin-bottom: clamp(1rem,2vh,1.5rem);
+    }
+
+    .quellen ul {
+      list-style: none;
+    }
+
+    .quellen li {
+      font-size: clamp(0.78rem,1.1vw,0.92rem);
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.32);
+      margin-bottom: 0.85em;
+      padding-left: 1.2em;
+      position: relative;
+    }
+    .quellen li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: rgba(232,224,208,0.2);
+    }
+
+    .quellen li a {
+      color: rgba(232,224,208,0.28);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .quellen li a:hover { color: rgba(232,224,208,0.7); }
+  
+    .fassung {
+      margin-top: 0.9em;
+      font-size: clamp(0.8rem,1.15vw,0.95rem);
+      letter-spacing: 0.06em;
+      color: rgba(232,224,208,0.38);
+    }
+    .fassung a, .einordnung a, .block p a {
+      color: #c8784f; text-decoration: none;
+      border-bottom: 0.5px solid rgba(200,120,79,0.4);
+      transition: color 0.3s ease;
+    }
+    .fassung a:hover, .einordnung a:hover, .block p a:hover { color: #e0956b; }
+    .einordnung {
+      margin-bottom: clamp(2.5rem,5vh,4rem);
+      padding: 1rem 1.2rem;
+      border: 0.5px solid rgba(232,224,208,0.12);
+      background: rgba(0,0,0,0.35);
+      opacity: 0; animation: rise 0.9s ease 0.2s forwards;
+    }
+    .einordnung p {
+      font-size: clamp(0.95rem,1.45vw,1.08rem);
+      line-height: 1.8; letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.62);
+    }
+    .einordnung strong { font-weight: 400; color: rgba(232,224,208,0.85); }
+    .block:nth-of-type(10), .block:nth-of-type(11) { animation-delay: 1.1s; }
+    .aenderungen {
+      margin-top: clamp(1rem,3vh,2rem);
+      opacity: 0; animation: rise 0.9s ease 1.2s forwards;
+    }
+    .aenderungen h3 {
+      font-size: clamp(0.68rem,1vw,0.82rem); letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.35); text-transform: lowercase; font-weight: 300;
+      margin-bottom: clamp(1rem,2vh,1.5rem);
+    }
+    .aenderungen ul { list-style: none; }
+    .aenderungen li {
+      font-size: clamp(0.85rem,1.2vw,1rem); line-height: 1.75; letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.5); margin-bottom: 0.6em;
+      padding-left: 1.2em; position: relative;
+    }
+    .aenderungen li::before { content: '·'; position: absolute; left: 0; color: rgba(232,224,208,0.3); }
+    #label-name {
+      margin-top: clamp(3rem, 8vh, 5rem);
+      text-align: right; font-weight: 300;
+      font-size: clamp(0.75rem, 1.3vw, 1rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase; user-select: none;
+    }
+  </style>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <a id="back" href="/en/planetary-emergence/">planetary emergence</a>
+  <div id="page-name">selfish information</div>
+
+  <div id="content">
+
+    <p class="lang-switch"><a href="/planetare-emergenz/egoistische-information/" hreflang="de" lang="de">deutsch</a></p>
+
+    <div class="section-label">planetary emergence · selfish information</div>
+
+    <div class="essay-title">
+      <h1>Selfish Information</h1>
+      <p class="subtitle">Why physics favours information-processing systems –<br>from genes to artificial intelligence</p>
+      <p class="fassung">Version 3.0 · November 2026 · first published in German in March 2026 on <a href="https://mkoenighaus.de/uncategorized/die-egoistische-information-2/" target="_blank" rel="noopener" hreflang="de">mkoenighaus.de</a></p>
+    </div>
+
+    <div class="einordnung">
+      <p><strong>A note on what this is.</strong> This essay combines well-supported theories with speculation, and it says which is which. It does not set out a single testable hypothesis but a frame of thought: a derivation for the thesis of <a href="/en/planetary-cognition/">planetary cognition</a>. What speaks against it is in section VIII.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">I</span>
+      <h2>the wrong question</h2>
+      <p>The public debate asks: <em>When will artificial general intelligence arrive?</em> It assumes a cut-off date, a moment before which the machine is a tool and after which it is something else.</p>
+      <p>This framing directs our gaze to an imagined point in the future and blocks it from what is already happening. It prefers the spectacular to the gradual, the leap to the creeping rearrangement.</p>
+      <p>This essay asks a different question: not <em>when</em>, but <em>why</em>. Why do systems arise at all that collect, copy and process information, first genes, then brains, then languages, scripts, markets and data centres? The answer proposed here does not begin with silicon and code. It begins with energy, entropy and the oldest pattern in evolution: what copies itself prevails.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">II</span>
+      <h2>order from gradients</h2>
+      <p>The second law of thermodynamics states that entropy increases in a closed system. For a long time life seemed to contradict this law: how can order arise in a world that tends towards uniformity?</p>
+      <p>Ilya Prigogine showed that there is no contradiction here. Open systems through which energy flows can form stable patterns far from equilibrium, <a class="glossar" href="/glossar/#dissipative-struktur" hreflang="de" title="in the glossary (German)">dissipative structures</a>: convection cells in heated oil, vortices, chemical clocks. The order inside is paid for by higher entropy production towards the outside. That is established physics.</p>
+      <p>Jeremy England goes further. Since 2013 he has argued that matter under a constant inflow of energy <em>tends</em> to arrange itself in configurations that absorb and release energy particularly effectively. He calls this dissipation-driven adaptation. Axel Kleidon describes the Earth as a machine that degrades the gradient between incoming sunlight and radiated heat, and life as the part of this machine that does so especially thoroughly.</p>
+      <p>This is where speculation begins. If life is a dissipative structure, intelligence could be the next stage: a structure that not only degrades gradients but opens up new ones. A technological civilisation burns coal, splits atomic nuclei and runs data centres. It converts energy at a rate no life form before it has reached.</p>
+      <p>What matters is what does <em>not</em> follow. England's theory describes a tendency under certain conditions, not a natural law of complexity. The more general principle that systems always strive for maximum entropy production is disputed in physics. Thermodynamics <em>allows</em> and <em>favours</em> structures such as life and intelligence. That it <em>compels</em> them, as the first version of this essay claimed, cannot be maintained.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">III</span>
+      <h2>what copies itself</h2>
+      <p>In 1976 Richard Dawkins turned the perspective around: the gene does not serve the organism; the organism is the vehicle of the gene. The body dies, the gene survives in the next generation. Selection acts on what copies itself.</p>
+      <p>Dawkins carried the image over to culture. Ideas, which he called <em>memes</em>, jump from head to head, change and compete for attention. A meme spreads not because it is true but because it is easy to pass on. The concept was influential but is hard to measure; research on cultural transmission views it critically.</p>
+      <p>This essay proposes a generalisation: the actual replicator is <em>information itself</em>, a pattern that can reside in different carriers, in DNA, in nerve cells, on paper, in the weights of a language model. With digitisation this pattern has gained new properties: it can be copied almost without loss, transmitted almost at the speed of light, and moved into any suitable carrier.</p>
+      <p>Seen this way, large language models are not only tools. They are also particularly successful patterns: they fit easily into human work, attract attention, money and computing time, and for exactly that reason are trained further, deployed and multiplied. Not by a plan, but by the dynamics of copying.</p>
+      <p>“Selfish” is, as with Dawkins, a figure of speech. Information wants nothing. All it means is this: whatever copies itself better becomes more common, whether anyone intends it or not.</p>
+    </div>
+
+    <div class="block statement">
+      <p>What copies itself prevails, without intent.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">IV</span>
+      <h2>merger</h2>
+      <p>In 1967 Lynn Margulis, then still publishing as Lynn Sagan, put forward an idea that was long ridiculed: mitochondria, the power plants of our cells, were once free-living bacteria. Today this is textbook knowledge. Mitochondria still have a remnant of their own DNA; most of their original genes have migrated into the cell nucleus. Neither partner can live without the other today.</p>
+      <p>Research in recent years has refined the picture, in a way that matters for this essay. According to current knowledge, the host cell was probably an archaeon from the group of Asgard archaea; exactly where in the tree of life is still disputed. And at the beginning there was probably no engulfing but an exchange: two organisms supplying each other with metabolic products until they were so closely bound that one grew into the other. The merger began as a division of labour.</p>
+      <p>Simplified, four phases can be distinguished:</p>
+      <p><strong>Coexistence.</strong> Two independent organisms cooperate. The relationship is still reversible.<br>
+      <strong>Transfer.</strong> Genes of the smaller partner migrate into the genome of the larger. Independence fades.<br>
+      <strong>Dependence.</strong> Neither partner survives without the other. Separation would be fatal for both.<br>
+      <strong>Integration.</strong> The once independent organism has become a component of a larger whole.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">V</span>
+      <h2>the analogy</h2>
+      <p>The following analogy is a thought model, not a finding. But the parallels are striking.</p>
+      <p><strong>Coexistence, under way.</strong> AI systems are being built into workflows, first as an offer, increasingly as a habit. Texts, programs and decisions emerge in interplay.</p>
+      <p><strong>Transfer, beginning.</strong> Remembering, researching, phrasing and calculating are being outsourced. In 1998 Andy Clark and David Chalmers called this the <em>extended mind</em>: the notebook one uses constantly is functionally part of memory.</p>
+      <p><strong>Dependence, emerging.</strong> Power grids, supply chains and financial markets can hardly be run any more without algorithmic control. The complexity of civilisation exceeds what humans could coordinate without help.</p>
+      <p><strong>Integration, speculative.</strong> Human and machine no longer as separate entities but as parts of a higher-level cognitive system for which our concepts are not yet fit. This is the point at which <a href="/en/planetary-cognition/">planetary cognition</a> begins.</p>
+      <p>What role would remain for humans in such a symbiosis? Three answers suggest themselves. First, the <em>connection to matter</em>: as long as machines do not build, maintain and power themselves, the hand remains irreplaceable. Second, <em>creative disruption</em>: optimisation finds the best within a search space; leaving the search space itself often succeeds precisely through stubbornness, intuition and error. Third, <em>legitimacy</em>: in our societies, trust and political consent are tied to people. A purely algorithmic regime would provoke resistance. Whether these roles endure depends on whether the larger whole has a centre; that question is pursued in <a href="/en/planetary-emergence/cell-without-a-brain/">The Cell Without a Brain</a>.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">VI</span>
+      <h2>what can be observed</h2>
+      <p>The change happens unspectacularly. A generation is growing up for whom outside computing power belongs to thinking as naturally as working memory. That outsourcing changes memory has long been known: whoever knows they can look something up remembers it less well, as Betsy Sparrow and colleagues showed for search engines in 2011. In 2025 a study by the MIT Media Lab found indications that the brain works in a less connected way when writing with a language model; it rests on a small sample and has so far appeared only as a preprint.</p>
+      <p>Energy points the same way. According to the International Energy Agency, data centres used around 415 terawatt-hours of electricity in 2024, about 1.5 per cent of global consumption. By 2030 this is likely to roughly double, driven mainly by AI. Training a single older language model such as GPT-3 already cost around 1,300 megawatt-hours by the estimate of David Patterson and colleagues, as much as a few hundred German households use in a year; today's models are well above that. Digital integration is thus anchored in power plants, cables and cooling towers, in things that are not dismantled overnight. This body is described in the essay <a href="/en/planetary-emergence/technosphere/">Technosphere</a>.</p>
+      <p>At this point the first version of this essay claimed that the economy was not the driving force at all; the systems spread because they were thermodynamically efficient, and money merely followed. That cannot be maintained. In November 2026 AI stocks fell worldwide, and suddenly it was open whether the investment would continue (<a href="/punkt/kippt-hier-etwas/" hreflang="de">Kippt hier etwas?</a>, in German). The selection pressure this essay speaks of does not act <em>past</em> the economy but <em>through</em> it: via capital, expectations and profits. In this picture a bubble would be an overshoot, not a refutation. Whether the trend continues after the setback is, however, an open, empirical question, and the thesis can be measured against it.</p>
+      <p>What remains striking is the uniformity. Dozens of companies, hundreds of models, thousands of applications follow the same pattern of integration without anyone having agreed on it. The diversity of the actors conceals the unity of the process.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">VII</span>
+      <h2>the trap</h2>
+      <p>In 2014 Scott Alexander found a memorable image for an old problem: <em>Moloch</em>, the logic of a situation in which every participant acts reasonably and all together produce an outcome no one wants. Whoever drops out loses; so no one drops out.</p>
+      <p>The development of AI bears the marks of such a trap. Labs that work more slowly out of caution lose money, talent and market share to faster ones. Companies that forgo AI lose efficiency. States that regulate fear falling behind. The pattern repeats on every level.</p>
+      <p>It does not follow that rules are pointless. It follows that effective rules must address the structure of the trap, that is, international coordination, and not only the individual actor.</p>
+      <p>A second mechanism adds to this, one that plays a role of its own on this website: <a href="/punkt/hysterese/" hreflang="de">hysteresis</a>. Infrastructure, habits and dependencies stabilise the state in which they arose. The deeper the integration, the less the way back leads to where it began. That is no proof of irreversibility. But it explains why stopping becomes less likely with every year. For the mitochondria, once dependence set in, there was no way back.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">VIII</span>
+      <h2>what speaks against it</h2>
+      <p>A thesis that explains everything explains nothing. So here are the strongest objections.</p>
+      <p><strong>The argument proves too much.</strong> A forest fire, too, degrades energy gradients quickly. If dissipation were the criterion, thermodynamics would have to favour fire just as much as intelligence. The essay's answer: information-processing systems open up gradients <em>lastingly</em> and <em>anew</em> instead of using them up once. But that is a claim that still needs to be justified.</p>
+      <p><strong>History is open.</strong> Stephen Jay Gould insisted that evolution has no goal: rewind the tape and play it again, and something else would come out. Complexity does not increase everywhere; parasites and cave animals lose it. A cascade towards ever more intelligence is no rule of nature.</p>
+      <p><strong>Complexity has a price.</strong> Joseph Tainter showed that societies can break under the rising costs of their own complexity. Energy, raw materials and climate set limits. The thickening this essay describes can also break off.</p>
+      <p><strong>The danger of fatalism.</strong> “It is happening” implies neither “it is good” nor “nothing can be done”. A thesis of inevitability can easily become the excuse of those who profit from the development. That is why this version speaks of favouring rather than necessity, and why it ends with the question of what remains open to shaping.</p>
+    </div>
+
+    <div class="block coda">
+      <span class="roman">IX</span>
+      <h2>coda: dissipation with dignity</h2>
+      <p>If the development can hardly be stopped, the question shifts. No longer: <em>How do we prevent it?</em> But: <em>How do we shape it?</em></p>
+      <p>In nature self-organisation is the rule, not the exception. But what form the emerging pattern takes depends on the boundary conditions, and some of them can be set. “Dissipation with dignity” means choosing these conditions deliberately, not against physics but within its latitude.</p>
+      <p><strong>Clarity.</strong> Call the process by its name. Not “digital transformation” but symbiosis. Whoever does not know what is happening cannot influence it.<br>
+      <strong>Pace.</strong> Transitions can be abrupt or gradual. Slow integration produces more stable structures and leaves time to learn. Slowing down is not a step backwards but an investment.<br>
+      <strong>Distribution.</strong> Whoever has access, control and returns determines which society emerges from the merger. Concentration creates dependence; broad access makes the whole more resilient.</p>
+      <p>Dignity is a human concept. The universe knows only energy and entropy. But we are part of this universe, and for us dignity has meaning: as a boundary condition we can impose on the process, as long as we are still able to.</p>
+      <p>The mitochondria had no choice. We have one, if not about whether, then about how.</p>
+      <p>Where this how is decided, at our own membrane, is described in <a href="/en/planetary-emergence/cell-without-a-brain/">The Cell Without a Brain</a>.</p>
+    </div>
+
+    <div class="aenderungen">
+      <h3>what has changed since version 2.0</h3>
+      <ul>
+        <li>“Necessity” has been replaced by “favouring”; the limits of the thermodynamic arguments are named.</li>
+        <li>Symbiogenesis follows the current state of research: an Asgard archaeon as host, a beginning as a metabolic partnership.</li>
+        <li>The claim that the economy is not a driver has been revised after the fall in AI stocks in November 2026.</li>
+        <li>Energy figures follow the IEA 2025; the comparison with a city's monthly consumption has been replaced by a sourced estimate.</li>
+        <li>New: the link to hysteresis and a section of its own on objections. The appendix on use as material for a novel has been dropped.</li>
+      </ul>
+    </div>
+
+    <hr class="rule">
+
+    <div class="quellen">
+      <h3>sources &amp; further reading</h3>
+      <ul>
+        <li>Prigogine, I. &amp; Stengers, I. (1984): <em>Order out of Chaos.</em> Bantam. — Dissipative structures, for a general readership.</li>
+        <li>England, J. L. (2013): Statistical physics of self-replication. <em>The Journal of Chemical Physics</em> 139, 121923. <a href="https://doi.org/10.1063/1.4818538" target="_blank" rel="noopener">DOI: 10.1063/1.4818538</a></li>
+        <li>Kleidon, A. (2010): Life, hierarchy, and the thermodynamic machinery of planet Earth. <em>Physics of Life Reviews</em> 7, 424–460.</li>
+        <li>Grinstein, G. &amp; Linsker, R. (2007): Comments on a derivation and application of the ‘maximum entropy production’ principle. <em>Journal of Physics A</em> 40, 9717. — On the critique of the principle of maximum entropy production.</li>
+        <li>Dawkins, R. (1976): <em>The Selfish Gene.</em> Oxford University Press.</li>
+        <li>Aunger, R. (2002): <em>The Electric Meme.</em> Free Press. — A critical assessment of the meme concept.</li>
+        <li>Sagan [Margulis], L. (1967): On the origin of mitosing cells. <em>Journal of Theoretical Biology</em> 14, 255–274.</li>
+        <li>Imachi, H. et al. (2020): Isolation of an archaeon at the prokaryote–eukaryote interface. <em>Nature</em> 577, 519–525.</li>
+        <li>Eme, L. et al. (2023): Inference and reconstruction of the heimdallarchaeial ancestry of eukaryotes. <em>Nature</em> 618, 992–999.</li>
+        <li>Clark, A. &amp; Chalmers, D. (1998): The extended mind. <em>Analysis</em> 58, 7–19.</li>
+        <li>Sparrow, B., Liu, J. &amp; Wegner, D. M. (2011): Google effects on memory. <em>Science</em> 333, 776–778.</li>
+        <li>Kosmyna, N. et al. (2025): Your Brain on ChatGPT. Preprint, <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">arXiv:2506.08872</a>. — Small sample, not peer-reviewed.</li>
+        <li>Patterson, D. et al. (2021): Carbon Emissions and Large Neural Network Training. Preprint, <a href="https://arxiv.org/abs/2104.10350" target="_blank" rel="noopener">arXiv:2104.10350</a>.</li>
+        <li>IEA (2025): <em>Energy and AI.</em> International Energy Agency, Paris.</li>
+        <li>Alexander, S. (2014): Meditations on Moloch. <em>Slate Star Codex.</em></li>
+        <li>Gould, S. J. (1989): <em>Wonderful Life.</em> Norton. — The contingency of evolution.</li>
+        <li>Tainter, J. A. (1988): <em>The Collapse of Complex Societies.</em> Cambridge University Press.</li>
+      </ul>
+    </div>
+
+    <div id="label-name">mkoenighaus</div>
+
+  </div>
+
+  <nav class="site-footer" aria-label="Sections">
+    <ul>
+      <li><a href="/en/planetary-emergence/">planetary emergence</a></li>
+      <li><a href="/en/planetary-cognition/">planetary cognition</a></li>
+      <li><a href="/en/planetary-emergence/selfish-information/" aria-current="page">selfish information</a></li>
+      <li><a href="/en/planetary-emergence/technosphere/">technosphere</a></li>
+      <li><a href="/en/planetary-emergence/cell-without-a-brain/">the cell without a brain</a></li>
+    </ul>
+    <p class="meta"><a href="/" hreflang="de">emergenz.art (deutsch)</a> · <a href="/en/planetary-emergence/#how-made">how these texts are made</a> · <a href="/kontakt/" hreflang="de">contact</a> · <a href="/impressum/" hreflang="de">imprint</a></p>
+  </nav>
+
+
+<script>
+// Hintergrund: Endosymbiose. Wenige große Zellen treiben langsam durchs Bild,
+// kleine Partikel driften frei. Gerät ein Partikel in eine Zelle, bleibt es dort,
+// kreist mit und nimmt nach und nach die Farbe des Ganzen an. Ist eine Zelle voll,
+// verblasst sie nach einer Weile, und anderswo entsteht eine neue, leere.
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, S;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  S = Math.min(W, H);
+}
+resize();
+window.addEventListener('resize', resize);
+
+const CREAM = [232, 224, 208], RUST = [176, 96, 58];
+const N_FREE = 70, N_HOSTS = 3, CAP = 9;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function newFree(edge) {
+  let x = rnd(0, W), y = rnd(0, H);
+  if (edge) { if (Math.random() < 0.5) x = Math.random() < 0.5 ? -5 : W + 5; else y = Math.random() < 0.5 ? -5 : H + 5; }
+  return { x, y, vx: rnd(-0.15, 0.15), vy: rnd(-0.15, 0.15) };
+}
+function newHost() {
+  return { x: rnd(0.15, 0.85) * W, y: rnd(0.15, 0.85) * H,
+           r: rnd(0.09, 0.15) * S, vx: rnd(-0.08, 0.08), vy: rnd(-0.08, 0.08),
+           ph: rnd(0, 6.28), inner: [], full: 0, alpha: 0, dying: false };
+}
+
+const free = Array.from({ length: N_FREE }, () => newFree(false));
+const hosts = Array.from({ length: N_HOSTS }, newHost);
+hosts.forEach(h => h.alpha = 1);
+
+function step(t) {
+  for (const h of hosts) {
+    h.x += h.vx; h.y += h.vy;
+    if (h.x < h.r || h.x > W - h.r) h.vx *= -1;
+    if (h.y < h.r || h.y > H - h.r) h.vy *= -1;
+    if (h.dying) h.alpha -= 0.004; else if (h.alpha < 1) h.alpha += 0.004;
+    if (h.inner.length >= CAP && !h.dying && ++h.full > 1400) h.dying = true;
+    for (const p of h.inner) { p.a += p.w; p.mix = Math.min(1, p.mix + 0.0015); }
+  }
+  for (let i = hosts.length - 1; i >= 0; i--) if (hosts[i].alpha <= 0) hosts[i] = newHost();
+
+  for (let i = free.length - 1; i >= 0; i--) {
+    const p = free[i];
+    p.vx += rnd(-0.02, 0.02); p.vy += rnd(-0.02, 0.02);
+    p.vx *= 0.99; p.vy *= 0.99;
+    p.x += p.vx; p.y += p.vy;
+    let gone = p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20;
+    for (const h of hosts) {
+      if (gone || h.dying || h.alpha < 0.6 || h.inner.length >= CAP) continue;
+      const dx = p.x - h.x, dy = p.y - h.y, d = Math.hypot(dx, dy);
+      if (d < h.r * 0.95) {
+        h.inner.push({ a: Math.atan2(dy, dx), rr: Math.min(d / h.r, 0.75), w: rnd(0.002, 0.005) * (Math.random() < 0.5 ? -1 : 1), mix: 0 });
+        gone = true;
+      }
+    }
+    if (gone) free[i] = newFree(true);
+  }
+}
+
+function col(c, a) { return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+  for (const h of hosts) {
+    ctx.beginPath();
+    for (let k = 0; k <= 72; k++) {
+      const a = k / 72 * Math.PI * 2;
+      const r = h.r * (1 + 0.035 * Math.sin(3 * a + h.ph + t * 0.0004) + 0.02 * Math.sin(5 * a - t * 0.0003));
+      const x = h.x + Math.cos(a) * r, y = h.y + Math.sin(a) * r;
+      k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.strokeStyle = col(CREAM, 0.08 * h.alpha);
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.fillStyle = col(CREAM, 0.012 * h.alpha);
+    ctx.fill();
+    for (const p of h.inner) {
+      const c = CREAM.map((v, i) => Math.round(v + (RUST[i] - v) * p.mix));
+      ctx.beginPath();
+      ctx.arc(h.x + Math.cos(p.a) * p.rr * h.r, h.y + Math.sin(p.a) * p.rr * h.r, 1.9, 0, 6.283);
+      ctx.fillStyle = col(c, (0.3 + 0.2 * p.mix) * h.alpha);
+      ctx.fill();
+    }
+  }
+  for (const p of free) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 1.4, 0, 6.283);
+    ctx.fillStyle = col(CREAM, 0.22);
+    ctx.fill();
+  }
+}
+
+if (reduce) {
+  // Standbild: einige Partikel bereits eingegliedert
+  for (let i = 0; i < 2500; i++) step(i);
+  draw(0);
+} else {
+  let last = 0;
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (document.hidden || t - last < 40) return;   // etwa 24 Bilder pro Sekunde
+    last = t;
+    step(t); draw(t);
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+  <script data-goatcounter="https://emergenz.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

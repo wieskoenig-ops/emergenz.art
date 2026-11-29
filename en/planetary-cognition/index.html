@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#000;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No Moment | Planetary Cognition</title>
+  <link rel="canonical" href="https://emergenz.art/en/planetary-cognition/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="emergenz.art">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="No Moment | Planetary Cognition">
+  <meta property="og:description" content="No neuron ever noticed that it had become part of a mind. On planetary cognition, the technosphere and the wrong question of the AGI debate.">
+  <meta property="og:url" content="https://emergenz.art/en/planetary-cognition/">
+  <meta property="og:image" content="https://emergenz.art/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="No neuron ever noticed that it had become part of a mind. On planetary cognition, the technosphere and the wrong question of the AGI debate.">
+  <link rel="alternate" hreflang="de" href="https://emergenz.art/planetare-kognition/">
+  <link rel="alternate" hreflang="en" href="https://emergenz.art/en/planetary-cognition/">
+  <link rel="alternate" hreflang="x-default" href="https://emergenz.art/planetare-kognition/">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #e8e0d0;
+      --rust: #b0603a;
+      --rust-light: #b0603a;
+      --bar-h: clamp(28px, 4vh, 42px);
+    }
+
+    html {
+      background: #000;
+      scroll-padding-top: calc(var(--bar-h) + 2rem);
+    }
+
+    body {
+      background: #000;
+      color: rgba(232,224,208,0.86);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(1.2rem, 1.15rem + 0.35vw, 1.5rem);
+      line-height: 1.7;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Zurück-Link und Seitenname (wie auf allen Unterseiten) ── */
+    #back {
+      position: fixed;
+      top: clamp(8px,1.6vh,18px); left: clamp(8px,2vw,30px);
+      padding: 0.35em 0.75em;
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(0.95rem,1.5vw,1.15rem); letter-spacing: 0.28em;
+      color: rgba(232,214,186,0.78); text-transform: lowercase;
+      text-decoration: none; z-index: 60;
+      background: rgba(0,0,0,0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      text-shadow: 0 0 8px #000;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+    #back:hover, #back:focus-visible { color: rgba(240,224,196,1); background: rgba(0,0,0,0.7); }
+    #back::before { content: '← '; letter-spacing: 0; }
+
+    #page-name {
+      position: fixed;
+      top: clamp(10px,2vh,22px); right: clamp(14px,2.5vw,36px);
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(0.65rem,1.1vw,0.9rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase;
+      pointer-events: none; z-index: 20;
+    }
+
+    /* ── Artikel ── */
+    main {
+      max-width: 38rem;
+      margin: 0 auto;
+      padding: calc(var(--bar-h) + clamp(4rem, 12vh, 9rem)) 1.5rem clamp(5rem, 14vh, 9rem);
+    }
+
+    header { margin-bottom: clamp(3.5rem, 9vh, 6rem); }
+
+    h1 {
+      font-weight: 300;
+      font-size: clamp(2.6rem, 9vw, 5.2rem);
+      letter-spacing: 0.22em;
+      line-height: 1.1;
+      color: var(--cream);
+      text-transform: uppercase;
+      margin-left: 0.22em; /* optischer Ausgleich des Letterspacings */
+      animation: rise 3.2s ease-out both;
+    }
+
+    .lede {
+      margin-top: 1.4rem;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.05em;
+      letter-spacing: 0.04em;
+      color: var(--rust-light);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    h2 {
+      font-weight: 300;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+      letter-spacing: 0.32em;
+      text-transform: lowercase;
+      color: var(--cream);
+      margin: clamp(3.2rem, 8vh, 5rem) 0 1.4rem;
+      padding-top: 1.4rem;
+      border-top: 0.5px solid rgba(232,224,208,0.12);
+    }
+
+    p { margin-bottom: 1.25em; }
+    p:last-child { margin-bottom: 0; }
+
+    em { font-style: italic; }
+    section p a {
+      color: var(--rust); text-decoration: none;
+      border-bottom: 0.5px solid rgba(176,96,58,0.45);
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    section p a:hover { color: #d08a60; border-bottom-color: #d08a60; }
+    strong { font-weight: 500; color: var(--cream); }
+
+    /* Definition: das eine Element, das hervorsticht */
+    .definition {
+      margin: 2.2rem 0 2.2rem;
+      padding: 0.2rem 0 0.2rem 1.6rem;
+      border-left: 1px solid var(--rust);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      line-height: 1.65;
+      color: var(--cream);
+    }
+    .definition strong { font-weight: 500; }
+
+    /* Denkfigur: Frage-Wechsel */
+    .frage {
+      font-style: italic;
+      color: var(--cream);
+      margin-left: 1.6rem;
+      padding-left: 1.2rem;
+      border-left: 1px solid rgba(232,224,208,0.18);
+    }
+    .frage.neu { border-left-color: var(--rust-light); }
+
+    #label-name {
+      margin-top: clamp(4rem, 10vh, 7rem);
+      text-align: right;
+      font-weight: 300;
+      font-size: clamp(0.75rem, 1.3vw, 1rem);
+      letter-spacing: 0.28em;
+      color: var(--rust);
+      text-transform: lowercase;
+      user-select: none;
+    }
+
+    a:focus-visible {
+      outline: 1px solid var(--rust-light);
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1 { animation: none; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { letter-spacing: 0.14em; margin-left: 0; }
+      .definition { padding-left: 1.1rem; }
+      .frage { margin-left: 0.6rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <a id="back" href="/en/planetary-emergence/">planetary emergence</a>
+  <div id="page-name">planetary cognition</div>
+
+  <main>
+    <header>
+      <p class="lang-switch"><a href="/planetare-kognition/" hreflang="de" lang="de">deutsch</a></p>
+      <h1>No Moment</h1>
+      <p class="lede">Planetary Cognition</p>
+      <p class="planet-hinweis">The thesis behind it: the actual replicator is information itself, a pattern that can change its carrier, from DNA to the weights of a language model. Derived in <a href="/en/planetary-emergence/selfish-information/">Selfish Information</a>.</p>
+    </header>
+
+    <article>
+      <section>
+  <h2>the wrong question</h2>
+  <p>The AGI debate asks: <em>When will a machine become as intelligent as a human?</em> As if there were a set date on which someone flips the switch.</p>
+  <p>No neuron ever noticed that it had become part of a mind. There was no moment in which cells turned into consciousness. There was thickening. <a class="glossar" href="/glossar/#rueckkopplung" hreflang="de" title="in the glossary (German)">Feedback</a>. Thresholds that are only called thresholds in hindsight.</p>
+  <p>Whoever looks for the event in a network is looking in the wrong place.</p>
+      </section>
+
+      <section>
+  <h2>planetary cognition</h2>
+  <p>I propose a different term:</p>
+  <p class="definition"><strong>Planetary cognition denotes the emergent capacity of the technosphere to capture, store and integrate information globally, to anticipate future states and to produce from them coordinated adjustments that cannot be attributed to any single actor. It does not arise in a moment, but through a gradual thickening of connections and feedback.</strong></p>
+  <p>The term presupposes neither consciousness nor AGI. Within this frame, AGI would at most be a local manifestation. Planetary cognition would be a property of the whole.</p>
+      </section>
+
+      <section>
+  <h2>where the term comes from</h2>
+  <p>The term is not new. Bruce Clarke uses systems theory to describe Gaia as a self-referential system of planetary cognition that regulates global states without presupposing consciousness. N. Katherine Hayles detaches cognition from consciousness and thinks of it as an integrated frame of organisms, machines and their symbiosis with humans. Adam Frank, David Grinspoon and Sara Walker describe technological intelligence as a planetary transition. Benjamin Bratton speaks of planetary computation.</p>
+  <p>These approaches refer to the biosphere, to ecology or to infrastructure. I use the term for the <strong><a href="/en/planetary-emergence/technosphere/">technosphere</a></strong>: people, markets, algorithms, data centres, flows of capital. And I do not ask whether it computes, but whether it <strong>anticipates</strong>.</p>
+      </section>
+
+      <section>
+  <h2>intelligence as a process</h2>
+  <p>We treat intelligence as a property that a system <em>has</em>. Perhaps it is the process by which a complex system becomes increasingly able to anticipate its own future.</p>
+  <p>That is more than <a class="glossar" href="/glossar/#selbstorganisation" hreflang="de" title="in the glossary (German)">self-organisation</a>. An ant trail is ordered. A traffic jam is coherent. A hurricane holds itself stable. But none of these systems carries a model of its future within it. They react; they do not anticipate.</p>
+  <p>What does it mean to anticipate? The theoretical biologist Robert Rosen put it precisely in 1985: an anticipatory system contains a model of itself and its environment that runs ahead of reality, and it changes its state <em>now</em> according to what that model predicts for <em>later</em>. That is the criterion. Not order, not stability, but a present that is steered by an anticipated future.</p>
+  <p>The brain anticipates. So does an organism. And markets do in their own way: Hayek saw in the price a signal that bundles distributed knowledge no individual possesses. Nobody has an overview of the global supply chain. Even so, it plans ahead, balances, corrects.</p>
+  <p>What, then, is new? Hayek's price was a signal that people read and translated into action. Today the loops increasingly close without them: sensors measure, models forecast, algorithms act, and the result is measured again, in milliseconds and across the whole globe. What is new is not distributed intelligence. What is new is the speed, density and reach of the feedback, and that within it the human being turns from decision-maker into node.</p>
+  <p>Markets get things wrong; bubbles are failed forecasts. But the brain errs constantly too. Predictive processing, the theory of Karl Friston, Andy Clark and others, describes perception as continuous prediction plus error correction. Intelligence does not mean never being wrong. It means learning from the error before the next one comes.</p>
+      </section>
+
+      <section>
+  <h2>how one would recognise it</h2>
+  <p>Not directly. But indirectly.</p>
+  <p><strong>First: anticipation without anyone anticipating.</strong> The price of wheat that will only be delivered in a year rises today when a drought begins to show somewhere. Insurers withdraw from regions whose risk no law has yet recognised, and houses there lose value before the first flood arrives. In each of these cases the present changes because a future was modelled. And no one owns this model as a whole. It is spread across traders, analysts, weather services, risk models. That is anticipation in Rosen's sense, without a subject who anticipates.</p>
+  <p><strong>Second: decisions without a decider.</strong> In 2010 the Flash Crash wiped out almost a trillion dollars of market value within minutes. No actor had planned it; none understood it at the time. The system acted. But here lies a limit as well: the Flash Crash was not anticipation but a cascade of reactions, algorithms responding to algorithms. It shows that the system acts. Not that it thinks ahead.</p>
+  <p><strong>Third: self-reinforcing capital loops.</strong> Computing power makes models possible. Models justify investment. Investment finances computing power. Nobody steers this loop, and yet it draws energy, capital and talent towards itself as if it had a goal. On its own that is mere feedback, as with the hurricane. What makes it remarkable is that it feeds on expectations: the investment goes not into what is, but into an anticipated future.</p>
+  <p>None of this proves anything. The first is a candidate for cognition; the other two are borderline cases: they show a system that acts without anyone acting. Whether it thinks in doing so is decided by anticipation. But all of this is exactly what one would expect if the thesis is right, and not what one expects of a mere tool.</p>
+      </section>
+
+      <section>
+  <h2>the strongest objection</h2>
+  <p>The brain has a self-model. It knows that it is there.</p>
+  <p>Does the technosphere have anything comparable? Or is it more an ecosystem than an organism: complex, adaptive, full of feedback, but without a centre?</p>
+  <p>I do not know, and I think it more honest to leave this open. But there is an uncomfortable possibility: a self-model could be distributed. In analysts, rating agencies, risk models, benchmarks, reports about itself. A system that observes itself without an observer existing.</p>
+  <p>What both possibilities mean for us, a whole without a centre or one that is just forming one, is pursued in the essay <a href="/en/planetary-emergence/cell-without-a-brain/">The Cell Without a Brain</a>.</p>
+      </section>
+
+      <section>
+  <h2>where it fails</h2>
+  <p>If planetary cognition exists, it has a strangely short horizon.</p>
+  <p>It anticipates the next quarterly figure, the next interest-rate move, the next harvest. It does not anticipate the tipping of the <a href="/punkt/amoc/" hreflang="de">AMOC</a>, the melting of Greenland, the point beyond which the way back is a different one from the way there. The signals are there, in measurement series, models, reports. But they are not translated into prices, or only when it is too late. For <a href="/punkt/hysterese/" hreflang="de">hysteresis</a> this system has no organ.</p>
+  <p>That does not refute the thesis. Brains, too, anticipate selectively: whatever they are rewarded for. So the question is not only <em>whether</em> the technosphere thinks ahead, but <em>which</em> future it anticipates, and whose. A cognition trained on returns sees returns. Whatever cannot be expressed in its currency remains invisible to it.</p>
+  <p>This is where the idea touches <a href="/punkt/politik/" hreflang="de">politics</a>. In this picture, politics would be the attempt to inscribe a longer horizon into the larger system: through a price on carbon dioxide, through laws that protect future generations. It is the place where one part of the system can think about timescales that the whole overlooks.</p>
+      </section>
+
+      <section>
+  <h2>what changes</h2>
+  <p>If this is right, the question shifts.</p>
+  <p class="frage">No longer: <em>When will AGI arrive?</em></p>
+  <p class="frage neu">But: <em>What are we already, and how would we recognise it?</em></p>
+  <p>Perhaps nothing is coming. Perhaps something has long been here. Not as a machine with consciousness, but as a larger cognitive system whose thinking unfolds on timescales and in patterns that remain invisible to individual people.</p>
+      </section>
+    </article>
+
+    <div id="label-name">mkoenighaus</div>
+  </main>
+
+  <nav class="site-footer" aria-label="Sections">
+    <ul>
+      <li><a href="/en/planetary-emergence/">planetary emergence</a></li>
+      <li><a href="/en/planetary-cognition/" aria-current="page">planetary cognition</a></li>
+      <li><a href="/en/planetary-emergence/selfish-information/">selfish information</a></li>
+      <li><a href="/en/planetary-emergence/technosphere/">technosphere</a></li>
+      <li><a href="/en/planetary-emergence/cell-without-a-brain/">the cell without a brain</a></li>
+    </ul>
+    <p class="meta"><a href="/" hreflang="de">emergenz.art (deutsch)</a> · <a href="/en/planetary-emergence/#how-made">how these texts are made</a> · <a href="/kontakt/" hreflang="de">contact</a> · <a href="/impressum/" hreflang="de">imprint</a></p>
+  </nav>
+
+
+  <script data-goatcounter="https://emergenz.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

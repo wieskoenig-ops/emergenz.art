@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#000;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technosphere — Planetary Emergence</title>
+  <meta name="description" content="The planet's youngest sphere: what the technosphere consists of, how it grew from the Roman road into orbit, and why it is becoming at once more autonomous and more fragile.">
+  <link rel="canonical" href="https://emergenz.art/en/planetary-emergence/technosphere/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="emergenz.art">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Technosphere — Planetary Emergence">
+  <meta property="og:description" content="The planet's youngest sphere: what the technosphere consists of, how it grew from the Roman road into orbit, and why it is becoming at once more autonomous and more fragile.">
+  <meta property="og:url" content="https://emergenz.art/en/planetary-emergence/technosphere/">
+  <meta property="og:image" content="https://emergenz.art/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" hreflang="de" href="https://emergenz.art/planetare-emergenz/technosphaere/">
+  <link rel="alternate" hreflang="en" href="https://emergenz.art/en/planetary-emergence/technosphere/">
+  <link rel="alternate" hreflang="x-default" href="https://emergenz.art/planetare-emergenz/technosphaere/">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: #000;
+      color: rgba(232,224,208,0.85);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #back {
+      position: fixed;
+      top: clamp(8px,1.6vh,18px); left: clamp(8px,2vw,30px);
+      padding: 0.35em 0.75em;
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(0.95rem,1.5vw,1.15rem); letter-spacing: 0.28em;
+      color: rgba(232,214,186,0.78); text-transform: lowercase;
+      text-decoration: none; z-index: 60;
+      background: rgba(0,0,0,0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      text-shadow: 0 0 8px #000;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+    #back:hover, #back:focus-visible { color: rgba(240,224,196,1); background: rgba(0,0,0,0.7); }
+    #back::before { content: '← '; letter-spacing: 0; }
+
+    #page-name {
+      position: fixed;
+      top: clamp(10px,2vh,22px); right: clamp(14px,2.5vw,36px);
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(0.65rem,1.1vw,0.9rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase;
+      pointer-events: none; z-index: 30;
+    }
+
+    #content {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(70px,10vh,110px) clamp(24px,5vw,60px) clamp(60px,10vh,100px);
+    }
+
+    .section-label {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.38);
+      text-transform: lowercase;
+      margin-bottom: clamp(2.5rem,6vh,4.5rem);
+    }
+
+    .essay-title {
+      opacity: 0;
+      animation: rise 1s ease 0.1s forwards;
+      margin-bottom: clamp(2rem,4vh,3rem);
+    }
+
+    .essay-title h1 {
+      font-size: clamp(1.6rem,3vw,2.4rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: rgba(232,224,208,0.92);
+      line-height: 1.3;
+      margin-bottom: 0.6em;
+    }
+
+    .essay-title .subtitle {
+      font-size: clamp(0.88rem,1.4vw,1.05rem);
+      font-style: italic;
+      letter-spacing: 0.06em;
+      color: rgba(232,224,208,0.42);
+      line-height: 1.6;
+    }
+
+    .block {
+      margin-bottom: clamp(2.5rem,5vh,4rem);
+      opacity: 0;
+      animation: rise 0.9s ease forwards;
+    }
+    .block:nth-of-type(1) { animation-delay: 0.3s; }
+    .block:nth-of-type(2) { animation-delay: 0.4s; }
+    .block:nth-of-type(3) { animation-delay: 0.5s; }
+    .block:nth-of-type(4) { animation-delay: 0.6s; }
+    .block:nth-of-type(5) { animation-delay: 0.7s; }
+    .block:nth-of-type(6) { animation-delay: 0.8s; }
+    .block:nth-of-type(7) { animation-delay: 0.9s; }
+    .block:nth-of-type(8) { animation-delay: 1.0s; }
+    .block:nth-of-type(9) { animation-delay: 1.1s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .block h2 {
+      font-size: clamp(1.35rem,2.4vw,1.85rem);
+      letter-spacing: 0.18em;
+      color: rgba(232,224,208,0.92);
+      text-transform: lowercase;
+      font-weight: 400;
+      margin-bottom: clamp(0.9rem,2vh,1.4rem);
+    }
+
+    .roman {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.25);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5em;
+    }
+
+    .block p {
+      font-size: clamp(1.05rem,1.7vw,1.25rem);
+      line-height: 2;
+      letter-spacing: 0.04em;
+      color: rgba(232,224,208,0.75);
+      margin-bottom: 1.2em;
+    }
+    .block p:last-child { margin-bottom: 0; }
+    .block p em { font-style: italic; color: rgba(232,224,208,0.95); }
+    .block p strong { font-weight: 400; color: rgba(232,224,208,0.92); }
+
+    .block.coda p { color: rgba(232,224,208,0.82); }
+
+    /* Hervorgehobene Aussage */
+    .block.statement {
+      padding-left: clamp(1.2rem,2.5vw,2.2rem);
+      border-left: 0.5px solid rgba(232,224,208,0.22);
+    }
+    .block.statement p {
+      font-style: italic;
+      color: rgba(232,224,208,0.88);
+      font-size: clamp(1.1rem,1.9vw,1.4rem);
+    }
+
+    .rule {
+      border: none;
+      border-top: 0.5px solid rgba(232,224,208,0.08);
+      margin: clamp(2rem,4vh,3rem) 0;
+      opacity: 0;
+      animation: rise 0.9s ease 1.2s forwards;
+    }
+
+    /* Quellen */
+    .quellen {
+      opacity: 0;
+      animation: rise 0.9s ease 1.25s forwards;
+    }
+
+    .quellen h3 {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.35);
+      text-transform: lowercase;
+      font-weight: 300;
+      margin-bottom: clamp(1rem,2vh,1.5rem);
+    }
+
+    .quellen ul {
+      list-style: none;
+    }
+
+    .quellen li {
+      font-size: clamp(0.78rem,1.1vw,0.92rem);
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.32);
+      margin-bottom: 0.85em;
+      padding-left: 1.2em;
+      position: relative;
+    }
+    .quellen li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: rgba(232,224,208,0.2);
+    }
+
+    .quellen li a {
+      color: rgba(232,224,208,0.28);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .quellen li a:hover { color: rgba(232,224,208,0.7); }
+  
+    .fassung {
+      margin-top: 0.9em;
+      font-size: clamp(0.8rem,1.15vw,0.95rem);
+      letter-spacing: 0.06em;
+      color: rgba(232,224,208,0.38);
+    }
+    .fassung a, .einordnung a, .block p a {
+      color: #c8784f; text-decoration: none;
+      border-bottom: 0.5px solid rgba(200,120,79,0.4);
+      transition: color 0.3s ease;
+    }
+    .fassung a:hover, .einordnung a:hover, .block p a:hover { color: #e0956b; }
+    .einordnung {
+      margin-bottom: clamp(2.5rem,5vh,4rem);
+      padding: 1rem 1.2rem;
+      border: 0.5px solid rgba(232,224,208,0.12);
+      background: rgba(0,0,0,0.35);
+      opacity: 0; animation: rise 0.9s ease 0.2s forwards;
+    }
+    .einordnung p {
+      font-size: clamp(0.95rem,1.45vw,1.08rem);
+      line-height: 1.8; letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.62);
+    }
+    .einordnung strong { font-weight: 400; color: rgba(232,224,208,0.85); }
+    .block:nth-of-type(10), .block:nth-of-type(11) { animation-delay: 1.1s; }
+    .aenderungen {
+      margin-top: clamp(1rem,3vh,2rem);
+      opacity: 0; animation: rise 0.9s ease 1.2s forwards;
+    }
+    .aenderungen h3 {
+      font-size: clamp(0.68rem,1vw,0.82rem); letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.35); text-transform: lowercase; font-weight: 300;
+      margin-bottom: clamp(1rem,2vh,1.5rem);
+    }
+    .aenderungen ul { list-style: none; }
+    .aenderungen li {
+      font-size: clamp(0.85rem,1.2vw,1rem); line-height: 1.75; letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.5); margin-bottom: 0.6em;
+      padding-left: 1.2em; position: relative;
+    }
+    .aenderungen li::before { content: '·'; position: absolute; left: 0; color: rgba(232,224,208,0.3); }
+    #label-name {
+      margin-top: clamp(3rem, 8vh, 5rem);
+      text-align: right; font-weight: 300;
+      font-size: clamp(0.75rem, 1.3vw, 1rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase; user-select: none;
+    }
+  </style>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <a id="back" href="/en/planetary-emergence/">planetary emergence</a>
+  <div id="page-name">technosphere</div>
+
+  <div id="content">
+
+    <p class="lang-switch"><a href="/planetare-emergenz/technosphaere/" hreflang="de" lang="de">deutsch</a></p>
+
+    <div class="section-label">planetary emergence · technosphere</div>
+
+    <div class="essay-title">
+      <h1>Technosphere</h1>
+      <p class="subtitle">The planet's youngest sphere –<br>from the Roman road into orbit</p>
+      <p class="fassung">November 2026</p>
+    </div>
+
+    <div class="einordnung">
+      <p><strong>A note on what this is.</strong> <a href="/en/planetary-cognition/">Planetary cognition</a> is defined as a capacity of the technosphere. This essay describes what that technosphere is: what it consists of, how it grew, what it lives on, and why it is becoming at once more autonomous and more fragile. It is the body the other texts speak of. What speaks against it is in section VII.</p>
+    </div>
+
+    <div class="block">
+      <p>The Earth is described in layers: the rock of the lithosphere, the water of the hydrosphere, the air of the atmosphere and, in between, thin as a film, the biosphere, everything alive. For some years geologists and Earth system scientists have been describing a further layer, the youngest of all. It consists of roads and cities, power plants and power lines, cables, data centres and satellites, of everything humans have built, and of the flows of energy, material and signals that keep it running.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">I</span>
+      <h2>a new layer</h2>
+      <p>In the 2010s the geologist Peter Haff brought the term <em>technosphere</em> into Earth system science. It means the totality of technological systems together with the people and institutions that operate them. Haff's thesis is uncomfortable: the technosphere follows a dynamic of its own that nobody steers as a whole, and humans are above all components of it. They have to keep it running because they themselves live off it. Eight billion people could not be fed without synthetic fertiliser, power grids and supply chains.</p>
+      <p>How large this layer is can be estimated. In 2017 Jan Zalasiewicz and colleagues arrived at around 30 trillion tonnes if one counts dug-up soils, farmland and spoil; spread over the Earth's surface, that would be about 50 kilograms on every square metre. Taken more narrowly, only concrete, gravel, brick, asphalt, metals and plastics, Emily Elhacham and colleagues around Ron Milo did the sums: around the year 2020, human-made mass exceeded the entire living biomass of the Earth. It doubles roughly every twenty years.</p>
+      <p>So the technosphere is not a metaphor for “a lot of technology”. It is a measurable layer of the planet, heavier than everything that lives.</p>
+    </div>
+
+    <div class="block statement">
+      <p>What we have built now weighs more than everything alive.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">II</span>
+      <h2>spheres on top of each other</h2>
+      <p>Besides the technosphere, other terms are in circulation. They do not describe the same thing but different layers that build on one another.</p>
+      <p><strong>Anthroposphere.</strong> The widest frame: everything humans shape, not only technology but also land use, settlements, economy and society. The technosphere is its built, material part.<br>
+      <strong>Technosphere.</strong> The physical layer of structures, machines and networks and the flows that run through them. It is the scaffold.<br>
+      <strong>Infosphere.</strong> The logical space that permeates the technosphere: protocols, data, programs, radio waves, computing power. The philosopher Luciano Floridi made the term known. What happens in it needs the technosphere as its carrier but is not identical with it.<br>
+      <strong>Noosphere.</strong> The oldest idea and the boldest: a sphere of thought laid over the biosphere. The term arose in Paris in the 1920s, in an exchange between the Russian geochemist Vladimir Vernadsky, the Jesuit and palaeontologist Pierre Teilhard de Chardin and the philosopher Édouard Le Roy. Vernadsky understood it soberly: human thought was becoming a geological force. Teilhard saw in it a path towards a spiritual end point.</p>
+      <p>Within this order the thesis of <a href="/en/planetary-cognition/">planetary cognition</a> becomes more precise. It asks whether something emerges from technosphere and infosphere that one could call a noosphere, in Vernadsky's sense, without Teilhard's goal. Thinking arises, if at all, not in the scaffold but in what flows through it. But without the scaffold nothing flows.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">III</span>
+      <h2>five paths, one direction</h2>
+      <p>The technosphere did not arise all at once. Its paths show how its task has shifted.</p>
+      <p><strong>The road: reach.</strong> The Romans built a network of paved roads from Britain to the Euphrates. It made administration, troop movements and trade over great distances calculable and held an empire together. But a message never travelled faster than a rider.<br>
+      <strong>The telegraph: detachment.</strong> In 1844 Samuel Morse sent the first message over the line between Washington and Baltimore; in 1866 a lasting cable connected Europe and America. What had previously taken ten days by ship now arrived in minutes. For the first time information detached itself from the transport of things. Since then there have been paths for matter and paths for signs.<br>
+      <strong>The motorway: rhythm.</strong> In the 20th century, motorways, containers and timetables linked factories and warehouses into one moving assembly line. In the end, just-in-time means that the road takes over the task of the warehouse, through speed and punctuality.<br>
+      <strong>The data network: state.</strong> Fibre-optic cables on the seabed today carry by far the greater part of the data traffic between continents. What flows through them is no longer matter but state: prices, orders, measurements, commands. Data centres become nodes of a distributed machine that never stands still.<br>
+      <strong>The orbit: decoupling from the ground.</strong> Satellite constellations stretch the network across oceans and borders. Less conspicuous but more fundamental: the time signals of navigation satellites set the beat for power grids, mobile networks and stock exchanges. The technosphere's clock hangs in space.</p>
+    </div>
+
+    <div class="block statement">
+      <p>First the paths carried things, then messages, then states.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">IV</span>
+      <h2>carrier, not replicator</h2>
+      <p>Is it reasonable to speak of an evolution of the technosphere? The economist W. Brian Arthur describes technology as combinatorial evolution: the new arises by recombining what already exists. Yet the technosphere itself does not reproduce. It is built, maintained and replaced, and what remains is selected by markets, states and habits. It lacks what makes evolution in the strict sense: a copy of itself.</p>
+      <p>More precise is a distinction Richard Dawkins drew for biology: between the <em>vehicle</em> and the <em>replicator</em>. The body does not evolve; it is built and dies; it is the genes that continue through it. In this picture the technosphere is the vehicle. What evolves is what flows through it: programs, protocols, models, prices, ideas. These can be copied almost for free, they change and compete for attention, storage and computing time. That is the thesis of <a href="/en/planetary-emergence/selfish-information/">selfish information</a>.</p>
+      <p>The vehicle is nevertheless not indifferent. It sets the conditions: how fast, how far and how cheaply a pattern can be copied. Every new path has changed what could spread. The road carried orders and laws, the telegraph prices and news, the data network everything that can be captured in bits. The technosphere does not evolve, but it is the landscape in which information evolves.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">V</span>
+      <h2>the metabolism</h2>
+      <p>A road crumbles if nobody repairs it. Software becomes obsolete, cables corrode, satellites burn up in the atmosphere after a few years. The technosphere keeps its state only as long as energy, material and work flow through it constantly: electricity, cooling, spare parts, updates, maintenance.</p>
+      <p>In this it resembles the <a class="glossar" href="/glossar/#dissipative-struktur" hreflang="de" title="in the glossary (German)">dissipative structures</a> from which <a href="/en/planetary-emergence/selfish-information/">Selfish Information</a> starts. Its order is paid for with disorder outside: with carbon dioxide in the air, electronic waste on dumps, debris in orbit.</p>
+      <p>And here lies Haff's second observation. A large part of human work no longer serves human purposes directly but the upkeep of the technosphere that makes those purposes possible in the first place. We maintain it, supply it and feed it with data. That is the situation <a href="/en/planetary-emergence/cell-without-a-brain/">The Cell Without a Brain</a> describes with the image of the mitochondrion: we produce the energy on which a larger whole lives.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">VI</span>
+      <h2>autonomous and fragile</h2>
+      <p>The technosphere appears ever more autonomous. Grids, supply chains and data centres are regulated in real time, faster than a human could react. If a line fails, data traffic finds another route; if a server fails, another takes over. Many disturbances are fixed before anyone notices them.</p>
+      <p>At the same time it is becoming more fragile, and for the same reason. The more tightly the parts are coupled, the faster a local disturbance spreads to distant areas. In 1984 the sociologist Charles Perrow called accidents in such systems <em>normal</em>: with tight coupling and opaque interactions they are not the exception but a property of the system. There are examples enough. In 2021 a single container ship blocked the Suez Canal for six days, and supply chains took months to recover. In 2024 a faulty update to a piece of security software crippled around eight and a half million Windows computers, in airports, hospitals and banks.</p>
+      <p>Then there are bottlenecks. Efficiency saves on buffers: less storage, tight reserves, high utilisation. And the most advanced technology depends on extremely specialised upstream stages. The machines used to expose the finest chips are built by a single company worldwide. In orbit a cascade of its own looms: in 1978 Donald Kessler described how collisions of debris can produce further debris until entire orbits become unusable.</p>
+      <p>The engineers Jean Carlson and John Doyle found a name for this paradox: <em>robust yet fragile</em>. Highly optimised systems are robust against the disturbances they were built for, and precisely because of that sensitive to those no one thought of. Autonomy arises through densification, and the same densification lets small causes have large effects. The deeper society grows into this structure, the less a path leads back; that is <a href="/punkt/hysterese/" hreflang="de">hysteresis</a>. And the more expensive its upkeep becomes; that is Joseph Tainter's warning about the costs of complexity.</p>
+    </div>
+
+    <div class="block statement">
+      <p>The same densification that makes it autonomous makes it fragile.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">VII</span>
+      <h2>what speaks against it</h2>
+      <p><strong>Sphere is too big a word.</strong> The biosphere sustains and renews itself. The technosphere does not. Without humans it would decay within a few decades: power grids would fail, cooling would break down, cities would be overgrown. Haff's talk of its own dynamic describes a situation, not independence.</p>
+      <p><strong>It can be steered.</strong> The Montreal Protocol of 1987 removed substances that destroyed the ozone layer from the technosphere worldwide, and the ozone layer is recovering. Targeted, joint intervention is therefore possible. Whoever declares the technosphere autonomous underestimates what politics can achieve.</p>
+      <p><strong>Autonomy can be an excuse.</strong> Behind every data-centre plan, every cable and every satellite stand companies and states that decide. Talk of a system that nobody steers can conceal who actually does, and who profits from it.</p>
+      <p><strong>The layers are too tidy.</strong> Anthroposphere, technosphere, infosphere and noosphere merge into one another. And in Teilhard the noosphere carries a goal within it that this essay expressly does not adopt.</p>
+    </div>
+
+    <div class="block coda">
+      <span class="roman">VIII</span>
+      <h2>coda: first the body</h2>
+      <p>Before a nervous system can think, it needs a body: vessels that supply it, a metabolism that delivers energy, and pathways along which signals run. The technosphere is this body. Whether something begins to think in it is the question of <a href="/en/planetary-cognition/">planetary cognition</a>. What that means for us is the question of <a href="/en/planetary-emergence/cell-without-a-brain/">The Cell Without a Brain</a>.</p>
+      <p>Whoever wants to know whether the planet is beginning to think should first know its body. It weighs more than everything alive, it constantly needs energy, and it does not remember who built it.</p>
+    </div>
+
+    <hr class="rule">
+
+    <div class="quellen">
+      <h3>sources &amp; further reading</h3>
+      <ul>
+        <li>Haff, P. K. (2014): Humans and technology in the Anthropocene: Six rules. <em>The Anthropocene Review</em> 1, 126–136.</li>
+        <li>Zalasiewicz, J. et al. (2017): Scale and diversity of the physical technosphere: A geological perspective. <em>The Anthropocene Review</em> 4, 9–22.</li>
+        <li>Elhacham, E., Ben-Uri, L., Grozovski, J., Bar-On, Y. M. &amp; Milo, R. (2020): Global human-made mass exceeds all living biomass. <em>Nature</em> 588, 442–444.</li>
+        <li>Vernadsky, V. I. (1945): The Biosphere and the Noösphere. <em>American Scientist</em> 33, 1–12.</li>
+        <li>Teilhard de Chardin, P. (1959): <em>The Phenomenon of Man.</em> Harper (French 1955).</li>
+        <li>Floridi, L. (2014): <em>The Fourth Revolution. How the Infosphere is Reshaping Human Reality.</em> Oxford University Press.</li>
+        <li>Arthur, W. B. (2009): <em>The Nature of Technology. What It Is and How It Evolves.</em> Free Press.</li>
+        <li>Dawkins, R. (1976): <em>The Selfish Gene.</em> Oxford University Press. — Vehicle and replicator.</li>
+        <li>Perrow, C. (1984): <em>Normal Accidents. Living with High-Risk Technologies.</em> Basic Books.</li>
+        <li>Carlson, J. M. &amp; Doyle, J. (2002): Complexity and robustness. <em>PNAS</em> 99, Suppl. 1, 2538–2545.</li>
+        <li>Kessler, D. J. &amp; Cour-Palais, B. G. (1978): Collision frequency of artificial satellites: The creation of a debris belt. <em>Journal of Geophysical Research</em> 83, 2637–2646.</li>
+        <li>Tainter, J. A. (1988): <em>The Collapse of Complex Societies.</em> Cambridge University Press.</li>
+      </ul>
+    </div>
+
+    <div id="label-name">mkoenighaus</div>
+
+  </div>
+
+  <nav class="site-footer" aria-label="Sections">
+    <ul>
+      <li><a href="/en/planetary-emergence/">planetary emergence</a></li>
+      <li><a href="/en/planetary-cognition/">planetary cognition</a></li>
+      <li><a href="/en/planetary-emergence/selfish-information/">selfish information</a></li>
+      <li><a href="/en/planetary-emergence/technosphere/" aria-current="page">technosphere</a></li>
+      <li><a href="/en/planetary-emergence/cell-without-a-brain/">the cell without a brain</a></li>
+    </ul>
+    <p class="meta"><a href="/" hreflang="de">emergenz.art (deutsch)</a> · <a href="/en/planetary-emergence/#how-made">how these texts are made</a> · <a href="/kontakt/" hreflang="de">contact</a> · <a href="/impressum/" hreflang="de">imprint</a></p>
+  </nav>
+
+
+<script>
+// Hintergrund: der Rand eines Planeten am unteren Bildrand, darüber feine Schichten.
+// Auf der Oberfläche liegen Knoten, verbunden durch Bögen, über die Signale laufen.
+// Weiter oben zieht eine Umlaufbahn mit Satelliten, die sich zeitweise mit dem Boden verbinden.
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, P;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const CREAM = [232, 224, 208], RUST = [176, 96, 58];
+const col = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+let nodes = [], links = [], pulses = [], sats = [];
+
+function setup() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  // Planet: Kreis, dessen Mittelpunkt weit unter dem Bild liegt
+  const R = Math.max(W, H) * 1.25;
+  P = { x: W / 2, y: H * 0.78 + R, R };
+  const span = Math.asin(Math.min(1, (W * 0.62) / R));
+  nodes = Array.from({ length: Math.max(16, Math.round(W / 55)) }, () => ({ a: -Math.PI / 2 + rnd(-span, span) }));
+  links = [];
+  for (let i = 0; i < nodes.length; i++) {
+    const near = nodes.map((n, j) => [Math.abs(n.a - nodes[i].a), j]).filter(d => d[1] !== i).sort((p, q) => p[0] - q[0]);
+    for (const [, j] of near.slice(0, 2)) if (i < j || !links.some(l => l.i === j && l.j === i)) links.push({ i, j });
+  }
+  sats = Array.from({ length: 7 }, (_, k) => ({ a: -Math.PI / 2 + (k / 7 - 0.5) * span * 3, w: rnd(0.00035, 0.0005) }));
+  pulses = [];
+}
+setup();
+window.addEventListener('resize', setup);
+
+function surf(a, h = 0) { return [P.x + Math.cos(a) * (P.R + h), P.y + Math.sin(a) * (P.R + h)]; }
+
+function step() {
+  if (Math.random() < 0.18 && links.length) {
+    const l = links[(Math.random() * links.length) | 0];
+    pulses.push(Math.random() < 0.5 ? { i: l.i, j: l.j, t: 0 } : { i: l.j, j: l.i, t: 0 });
+  }
+  for (let k = pulses.length - 1; k >= 0; k--) { pulses[k].t += 0.012; if (pulses[k].t >= 1) pulses.splice(k, 1); }
+  for (const s of sats) { s.a += s.w; if (s.a > -Math.PI / 2 + 1.6) s.a -= 3.2; }
+}
+
+function arcPoint(i, j, t) {
+  const [x1, y1] = surf(nodes[i].a), [x2, y2] = surf(nodes[j].a);
+  const d = Math.hypot(x2 - x1, y2 - y1);
+  const [cx, cy] = surf((nodes[i].a + nodes[j].a) / 2, d * 0.35);
+  const u = 1 - t;
+  return [u * u * x1 + 2 * u * t * cx + t * t * x2, u * u * y1 + 2 * u * t * cy + t * t * y2, cx, cy, x1, y1, x2, y2];
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  // Schichten: Oberfläche und drei dünne Schalen darüber
+  const layers = [[0, 0.14], [H * 0.06, 0.05], [H * 0.13, 0.035], [H * 0.42, 0.04]];
+  for (const [h, a] of layers) {
+    ctx.beginPath();
+    ctx.arc(P.x, P.y, P.R + h, Math.PI, 2 * Math.PI);
+    ctx.strokeStyle = col(CREAM, a);
+    ctx.lineWidth = h === 0 ? 1 : 0.7;
+    if (h === H * 0.42) ctx.setLineDash([2, 8]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // Bögen zwischen Knoten
+  ctx.lineWidth = 0.6;
+  for (const l of links) {
+    const [, , cx, cy, x1, y1, x2, y2] = arcPoint(l.i, l.j, 0);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2);
+    ctx.strokeStyle = col(CREAM, 0.07); ctx.stroke();
+  }
+  for (const n of nodes) {
+    const [x, y] = surf(n.a);
+    ctx.fillStyle = col(CREAM, 0.3);
+    ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4);
+  }
+  // Signale
+  for (const p of pulses) {
+    const [x, y] = arcPoint(p.i, p.j, p.t);
+    ctx.beginPath(); ctx.arc(x, y, 1.5, 0, 6.283);
+    ctx.fillStyle = col(RUST, 0.6 * Math.sin(p.t * Math.PI)); ctx.fill();
+  }
+  // Satelliten auf der gestrichelten Bahn, mit Verbindung zum nächsten Bodenknoten
+  for (const s of sats) {
+    const [x, y] = surf(s.a, H * 0.42);
+    if (y > -10 && y < H) {
+      let best = null, bd = 1e9;
+      for (const n of nodes) { const d = Math.abs(n.a - s.a); if (d < bd) { bd = d; best = n; } }
+      if (best && bd < 0.05) {
+        const [gx, gy] = surf(best.a);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(gx, gy);
+        ctx.strokeStyle = col(CREAM, 0.06 * (1 - bd / 0.05)); ctx.lineWidth = 0.5; ctx.stroke();
+      }
+      ctx.fillStyle = col(CREAM, 0.4);
+      ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+    }
+  }
+}
+
+if (reduce) {
+  for (let i = 0; i < 80; i++) step();
+  draw();
+} else {
+  let last = 0;
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (document.hidden || t - last < 40) return;   // etwa 24 Bilder pro Sekunde
+    last = t;
+    step(); draw();
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+  <script data-goatcounter="https://emergenz.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

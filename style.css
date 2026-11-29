@@ -152,3 +152,18 @@ a.glossar:hover, a.glossar:focus-visible,
 .planet-hinweis p { font-size: inherit !important; color: inherit !important; line-height: 1.8; }
 .planet-hinweis a { color: #c8784f; text-decoration: none; border-bottom: 1px solid rgba(200,120,79,0.4); }
 .planet-hinweis a:hover { color: #e0956b; border-bottom-color: currentColor; }
+
+/* ── Sprachwechsel (Planetare Emergenz, deutsch/englisch) ── */
+.lang-switch {
+  margin: 0 0 1.4em;
+  font-size: clamp(0.72rem, 1vw, 0.85rem);
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+}
+.lang-switch a {
+  color: rgba(232,214,186,0.6);
+  text-decoration: none;
+  border-bottom: 0.5px solid rgba(176,96,58,0.45);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.lang-switch a:hover, .lang-switch a:focus-visible { color: var(--kupfer); border-bottom-color: var(--kupfer); }

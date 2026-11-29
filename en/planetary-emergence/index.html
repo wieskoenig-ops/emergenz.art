@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#000;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planetary Emergence — Theses and Background — emergenz.art</title>
+  <meta name="description" content="What emerges when an entire planet becomes networked? Theses and background essays on planetary emergence: planetary cognition, selfish information, the technosphere and more.">
+  <link rel="canonical" href="https://emergenz.art/en/planetary-emergence/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="emergenz.art">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Planetary Emergence — Theses and Background">
+  <meta property="og:description" content="What emerges when an entire planet becomes networked? Theses and background essays on planetary emergence: planetary cognition, selfish information, the technosphere and more.">
+  <meta property="og:url" content="https://emergenz.art/en/planetary-emergence/">
+  <meta property="og:image" content="https://emergenz.art/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" hreflang="de" href="https://emergenz.art/planetare-emergenz/">
+  <link rel="alternate" hreflang="en" href="https://emergenz.art/en/planetary-emergence/">
+  <link rel="alternate" hreflang="x-default" href="https://emergenz.art/planetare-emergenz/">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000;
+      color: rgba(232,224,208,0.85);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    #back {
+      position: fixed;
+      top: clamp(8px,1.6vh,18px); left: clamp(8px,2vw,30px);
+      padding: 0.35em 0.75em;
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(0.95rem,1.5vw,1.15rem); letter-spacing: 0.28em;
+      color: rgba(232,214,186,0.78); text-transform: lowercase;
+      text-decoration: none; z-index: 60;
+      background: rgba(0,0,0,0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      text-shadow: 0 0 8px #000;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+    #back:hover, #back:focus-visible { color: rgba(240,224,196,1); background: rgba(0,0,0,0.7); }
+    #back::before { content: '← '; letter-spacing: 0; }
+
+    #page-name {
+      position: fixed;
+      top: clamp(10px,2vh,22px); right: clamp(14px,2.5vw,36px);
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(0.65rem,1.1vw,0.9rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase;
+      pointer-events: none; z-index: 30;
+    }
+
+    #content {
+      position: relative; z-index: 10;
+      max-width: 680px; margin: 0 auto;
+      padding: clamp(70px,10vh,110px) clamp(24px,5vw,60px) clamp(60px,10vh,100px);
+    }
+
+    .section-label {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.38);
+      text-transform: lowercase;
+      margin-bottom: clamp(2.5rem,6vh,4.5rem);
+    }
+
+    .titel { opacity: 0; animation: rise 1s ease 0.1s forwards; margin-bottom: clamp(2rem,4vh,3rem); }
+    .titel h1 {
+      font-size: clamp(1.8rem,3.6vw,2.8rem);
+      font-weight: 300; letter-spacing: 0.1em;
+      color: rgba(232,224,208,0.92); line-height: 1.25;
+      margin-bottom: 0.6em;
+    }
+    .titel .subtitle {
+      font-size: clamp(0.95rem,1.5vw,1.15rem);
+      font-style: italic; letter-spacing: 0.05em;
+      color: rgba(232,224,208,0.5); line-height: 1.6;
+    }
+
+    .block { margin-bottom: clamp(2.2rem,4.5vh,3.5rem); opacity: 0; animation: rise 0.9s ease forwards; }
+    .block:nth-of-type(1) { animation-delay: 0.3s; }
+    .block:nth-of-type(2) { animation-delay: 0.45s; }
+    .block:nth-of-type(3) { animation-delay: 0.6s; }
+    .block:nth-of-type(4) { animation-delay: 0.75s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .block p {
+      font-size: clamp(1.05rem,1.7vw,1.25rem);
+      line-height: 2; letter-spacing: 0.04em;
+      color: rgba(232,224,208,0.75);
+      margin-bottom: 1.2em;
+    }
+    .block p:last-child { margin-bottom: 0; }
+    .block p em { font-style: italic; color: rgba(232,224,208,0.95); }
+    .block p strong { font-weight: 400; color: rgba(232,224,208,0.92); }
+    .block p a {
+      color: #c8784f; text-decoration: none;
+      border-bottom: 0.5px solid rgba(200,120,79,0.4);
+      transition: color 0.3s ease;
+    }
+    .block p a:hover { color: #e0956b; }
+
+    .block.kernthese .kern-label {
+      display: block; font-family: 'Cormorant Garamond', serif; font-size: 0.8rem;
+      letter-spacing: 0.18em; text-transform: lowercase; color: rgba(232,224,208,0.5);
+      margin-bottom: 0.6rem;
+    }
+    .block.kernthese p { color: rgba(232,224,208,0.9); }
+
+    .block.statement {
+      padding-left: clamp(1.2rem,2.5vw,2.2rem);
+      border-left: 0.5px solid rgba(232,224,208,0.22);
+    }
+    .block.statement p { font-style: italic; color: rgba(232,224,208,0.88); font-size: clamp(1.1rem,1.9vw,1.4rem); }
+
+    .block.einordnung p {
+      font-size: clamp(0.95rem,1.45vw,1.08rem); line-height: 1.8;
+      color: rgba(232,224,208,0.6);
+    }
+
+    .rule { border: none; border-top: 0.5px solid rgba(232,224,208,0.08); margin: clamp(2rem,4vh,3rem) 0; }
+
+    .nav-grid {
+      opacity: 0; animation: rise 0.9s ease 0.9s forwards;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: clamp(0.8rem,2vw,1.4rem);
+      width: min(920px, 92vw);
+      margin-left: calc((100% - min(920px, 92vw)) / 2);
+    }
+    @media (max-width: 640px) { .nav-grid { grid-template-columns: 1fr; width: 100%; margin-left: 0; } }
+
+    .nav-card {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      padding: clamp(1rem,2vh,1.5rem) clamp(1rem,2vw,1.5rem);
+      border: 0.5px solid rgba(232,224,208,0.1);
+      background: rgba(0,0,0,0.45);
+      text-decoration: none;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .nav-card:hover { border-color: rgba(232,224,208,0.3); background: rgba(20,14,10,0.6); }
+    .nav-card-num {
+      font-weight: 300; font-size: clamp(0.62rem,0.9vw,0.75rem);
+      letter-spacing: 0.3em; color: rgba(232,224,208,0.3);
+    }
+    .nav-card-title {
+      font-weight: 400; font-size: clamp(1rem,1.7vw,1.3rem);
+      letter-spacing: 0.14em; color: rgba(214,142,104,0.85);
+      text-transform: lowercase; transition: color 0.3s ease;
+    }
+    .nav-card:hover .nav-card-title { color: rgba(232,160,120,1); }
+    .nav-card-sub {
+      font-weight: 300; font-size: clamp(0.72rem,1vw,0.86rem);
+      letter-spacing: 0.08em; color: rgba(232,224,208,0.4);
+      font-style: italic; line-height: 1.5;
+    }
+    .nav-card.pending { opacity: 0.45; cursor: default; }
+    .nav-card.pending:hover { border-color: rgba(232,224,208,0.1); background: rgba(0,0,0,0.45); }
+    .nav-card.pending:hover .nav-card-title { color: rgba(214,142,104,0.85); }
+
+    .nachsatz {
+      margin-top: clamp(2.5rem,5vh,3.5rem);
+      font-size: clamp(0.9rem,1.3vw,1.02rem); line-height: 1.8; letter-spacing: 0.04em;
+      font-style: italic; color: rgba(232,224,208,0.45);
+      opacity: 0; animation: rise 0.9s ease 1.1s forwards;
+    }
+    .nachsatz a { color: rgba(232,214,186,0.7); text-decoration: none; border-bottom: 0.5px solid rgba(232,214,186,0.3); }
+    .nachsatz a:hover { color: rgba(240,224,196,1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .titel, .block, .nav-grid, .nachsatz { animation: none; opacity: 1; }
+    }
+  </style>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <a id="back" href="/" hreflang="de">emergenz.art</a>
+  <div id="page-name">planetary emergence</div>
+
+  <div id="content">
+
+    <p class="lang-switch"><a href="/planetare-emergenz/" hreflang="de" lang="de">deutsch</a></p>
+
+    <div class="section-label">emergenz.art · planetary emergence</div>
+
+    <div class="titel">
+      <h1>Planetary Emergence</h1>
+      <p class="subtitle">Theses and background: what emerges<br>when an entire planet becomes networked?</p>
+    </div>
+
+    <div class="block">
+      <p>This website follows <a href="/emergenz/" hreflang="de">emergence</a> through the levels of reality: from molecules to cells, from cells to brains, from people to cities and markets. Each level brings forth something that is not contained in its parts.</p>
+      <p>This section is about the level above. People, machines, markets and data centres are more densely interwoven today than ever before. Does something of its own arise from this, an order, perhaps even a kind of knowing that no longer belongs to any individual?</p>
+    </div>
+
+    <div class="block kernthese">
+      <span class="kern-label">the thesis, in brief</span>
+      <p>The actual replicator is information itself: a pattern that can reside in different carriers, in DNA, in nerve cells, on paper, in the weights of a language model. Since digitisation it can be copied almost without loss, transmitted almost at the speed of light, and moved into any suitable carrier. Therein lies the possibility of a knowing on a planetary scale. <a href="/en/planetary-emergence/selfish-information/">The derivation</a></p>
+    </div>
+
+    <div class="block statement">
+      <p>No neuron ever noticed that it had become part of a mind.</p>
+    </div>
+
+    <div class="block einordnung">
+      <p><strong>A note on what this is.</strong> The texts on this page are theses. They rest on established research but deliberately go beyond it, and they say where they do so. Each text names the objections that speak against it. The thesis is examined here from different angles; further texts will follow.</p>
+    </div>
+
+    <hr class="rule">
+
+    <div class="nav-grid">
+      <a class="nav-card" href="/en/planetary-cognition/">
+        <span class="nav-card-num">01 · the thesis</span>
+        <span class="nav-card-title">planetary cognition</span>
+        <span class="nav-card-sub">no moment · anticipation · the short horizon</span>
+      </a>
+      <a class="nav-card" href="/en/planetary-emergence/selfish-information/">
+        <span class="nav-card-num">02 · the derivation</span>
+        <span class="nav-card-title">selfish information</span>
+        <span class="nav-card-sub">thermodynamics · replication · symbiogenesis</span>
+      </a>
+      <div class="nav-card pending">
+        <span class="nav-card-num">03 · in preparation</span>
+        <span class="nav-card-title">major transitions</span>
+        <span class="nav-card-sub">how individuals keep becoming a whole</span>
+      </div>
+      <a class="nav-card" href="/en/planetary-emergence/technosphere/">
+        <span class="nav-card-num">04 · the body</span>
+        <span class="nav-card-title">technosphere</span>
+        <span class="nav-card-sub">from the roman road into orbit</span>
+      </a>
+      <a class="nav-card" href="/en/planetary-emergence/cell-without-a-brain/">
+        <span class="nav-card-num">05 · thinking without a centre</span>
+        <span class="nav-card-title">the cell without a brain</span>
+        <span class="nav-card-sub">blind metabolism · awakening centre · the membrane</span>
+      </a>
+      <div class="nav-card pending">
+        <span class="nav-card-num">06 · in preparation</span>
+        <span class="nav-card-title">the counter-argument</span>
+        <span class="nav-card-sub">what suggests that none of this is inevitable</span>
+      </div>
+    </div>
+
+    <div class="block einordnung" id="how-made">
+      <p><strong>How these texts are made.</strong> The texts, animations and code of this website are created in collaboration with a language model, Claude by Anthropic, in changing versions. The questions, theses, selection and judgement are mine. The model researches, helps with the wording, checks sources and writes code. I read every text before publication and take responsibility for it; mistakes are therefore mine, not the model's. The English versions are translations of the German originals, made the same way.</p>
+    </div>
+
+    <p class="nachsatz">The rest of emergenz.art is in German. Terms such as feedback, self-organisation or dissipative structure are explained in the <a href="/glossar/" hreflang="de">glossary</a>; the books behind these texts are on the <a href="/literatur/" hreflang="de">reading list</a>. How the thesis can be observed in everyday life is followed by the <em>Stille Emergenz</em> on <a href="https://mkoenighaus.de/" target="_blank" rel="noopener" hreflang="de">mkoenighaus.de</a>.</p>
+
+  </div>
+
+  <nav class="site-footer" aria-label="Sections">
+    <ul>
+      <li><a href="/en/planetary-emergence/" aria-current="page">planetary emergence</a></li>
+      <li><a href="/en/planetary-cognition/">planetary cognition</a></li>
+      <li><a href="/en/planetary-emergence/selfish-information/">selfish information</a></li>
+      <li><a href="/en/planetary-emergence/technosphere/">technosphere</a></li>
+      <li><a href="/en/planetary-emergence/cell-without-a-brain/">the cell without a brain</a></li>
+    </ul>
+    <p class="meta"><a href="/" hreflang="de">emergenz.art (deutsch)</a> · <a href="/en/planetary-emergence/#how-made">how these texts are made</a> · <a href="/kontakt/" hreflang="de">contact</a> · <a href="/impressum/" hreflang="de">imprint</a></p>
+  </nav>
+
+
+<script>
+// Hintergrund: ein Planet aus Knoten, zwischen denen sich langsam Verbindungen bilden.
+// Die Kugel dreht sich kaum merklich; das Netz verdichtet sich, alte Verbindungen
+// verblassen, neue entstehen. Kein Moment, nur Verdichtung.
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, R, CX, CY;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  R = Math.min(W, H) * 0.36;
+  CX = W * 0.5; CY = H * 0.52;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const N = 160;
+const nodes = [];
+for (let i = 0; i < N; i++) {
+  // gleichmäßig auf der Kugel (Fibonacci-Gitter)
+  const y = 1 - (i + 0.5) / N * 2, r = Math.sqrt(1 - y * y), phi = i * 2.39996;
+  nodes.push({ x: Math.cos(phi) * r, y, z: Math.sin(phi) * r });
+}
+// mögliche Verbindungen: nahe Nachbarn auf der Kugel
+const pairs = [];
+for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+  const a = nodes[i], b = nodes[j];
+  const d = Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+  if (d < 0.42) pairs.push({ i, j, life: 0, dir: 0 });
+}
+const MAX_ON = Math.round(pairs.length * 0.55);
+
+let rot = 0;
+function step() {
+  rot += 0.0009;
+  let on = 0;
+  for (const p of pairs) {
+    if (p.dir) { p.life += p.dir * 0.004; if (p.life >= 1) { p.life = 1; p.dir = 0; } if (p.life <= 0) { p.life = 0; p.dir = 0; } }
+    if (p.life > 0) on++;
+  }
+  // neue Verbindung entstehen lassen, bevorzugt an schon vernetzten Knoten
+  if (Math.random() < 0.5) {
+    const p = pairs[Math.floor(Math.random() * pairs.length)];
+    if (p.life === 0 && p.dir === 0 && on < MAX_ON) p.dir = 1;
+  }
+  if (on >= MAX_ON * 0.97 && Math.random() < 0.4) {
+    const p = pairs[Math.floor(Math.random() * pairs.length)];
+    if (p.life === 1) p.dir = -1;
+  }
+}
+
+function proj(n) {
+  const c = Math.cos(rot), s = Math.sin(rot), tilt = 0.35;
+  let x = n.x * c + n.z * s, z = -n.x * s + n.z * c, y = n.y;
+  const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+  return { x: CX + x * R, y: CY + y2 * R, z: z2 };
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.beginPath();
+  ctx.arc(CX, CY, R, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(232,224,208,0.05)';
+  ctx.lineWidth = 0.8;
+  ctx.stroke();
+  const P = nodes.map(proj);
+  for (const p of pairs) {
+    if (p.life <= 0) continue;
+    const a = P[p.i], b = P[p.j];
+    const depth = (a.z + b.z) / 2;               // vorne heller, hinten schwächer
+    const alpha = p.life * (depth > 0 ? 0.16 : 0.05);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = depth > 0 ? `rgba(176,96,58,${alpha})` : `rgba(232,224,208,${alpha})`;
+    ctx.lineWidth = 0.7;
+    ctx.stroke();
+  }
+  for (const n of P) {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.z > 0 ? 1.5 : 1, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(232,224,208,${n.z > 0 ? 0.32 : 0.1})`;
+    ctx.fill();
+  }
+}
+
+if (reduce) {
+  for (let i = 0; i < 3000; i++) step();
+  draw();
+} else {
+  for (let i = 0; i < 600; i++) step();   // mit einem schon begonnenen Netz starten
+  let last = 0;
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (document.hidden || t - last < 40) return;
+    last = t; step(); draw();
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+  <script data-goatcounter="https://emergenz.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
