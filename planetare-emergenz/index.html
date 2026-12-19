@@ -36,7 +36,23 @@
       overflow-x: hidden;
     }
 
-    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    /* Kopfbild: Planet mit Schwarm, Titel links daneben, auf schmalen Schirmen darüber */
+    .planet-kopf { position: relative; width: 100%; height: clamp(440px, 56vw, 84vh); overflow: hidden; }
+    .planet-kopf canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .planet-kopf::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0), #000); pointer-events: none;
+    }
+    .kopf-text {
+      position: absolute; z-index: 10; left: clamp(24px,7vw,110px); top: 50%; transform: translateY(-50%);
+      width: 40%; max-width: 480px;
+    }
+    .kopf-text .section-label { margin-bottom: clamp(1.5rem,4vh,2.8rem); }
+    .kopf-text .titel { margin-bottom: 0; }
+    @media (max-width: 759px) {
+      .planet-kopf { height: max(600px, 92svh); }
+      .kopf-text { left: clamp(24px,5vw,60px); right: clamp(24px,5vw,60px); top: clamp(70px,10vh,110px); width: auto; max-width: none; transform: none; }
+    }
 
     #back {
       position: fixed;
@@ -66,7 +82,7 @@
     #content {
       position: relative; z-index: 10;
       max-width: 680px; margin: 0 auto;
-      padding: clamp(70px,10vh,110px) clamp(24px,5vw,60px) clamp(60px,10vh,100px);
+      padding: clamp(28px,5vh,56px) clamp(24px,5vw,60px) clamp(60px,10vh,100px);
     }
 
     .section-label {
@@ -187,20 +203,22 @@
 </head>
 <body>
 
-  <canvas id="bg-canvas"></canvas>
   <a id="back" href="/">emergenz.art</a>
   <div id="page-name">planetare emergenz</div>
 
-  <div id="content">
-
-    <p class="lang-switch"><a href="/en/planetary-emergence/" hreflang="en" lang="en">english</a></p>
-
-    <div class="section-label">emergenz.art · planetare emergenz</div>
-
-    <div class="titel">
-      <h1>Planetare Emergenz</h1>
-      <p class="subtitle">Thesen und Hintergründe: Was entsteht,<br>wenn ein ganzer Planet sich vernetzt?</p>
+  <header class="planet-kopf">
+    <canvas id="planet" role="img" aria-label="Ein rotierender Planet mit einem Netz aus Knoten. Ein Schwarm zieht um ihn herum, und das Netz leuchtet auf, wo er vorbeikommt."></canvas>
+    <div class="kopf-text">
+      <p class="lang-switch"><a href="/en/planetary-emergence/" hreflang="en" lang="en">english</a></p>
+      <div class="section-label">emergenz.art · planetare emergenz</div>
+      <div class="titel">
+        <h1>Planetare Emergenz</h1>
+        <p class="subtitle">Thesen und Hintergründe: Was entsteht,<br>wenn ein ganzer Planet sich vernetzt?</p>
+      </div>
     </div>
+  </header>
+
+  <div id="content">
 
     <div class="block">
       <p>Diese Website folgt der <a href="/emergenz/">Emergenz</a> durch die Ebenen der Wirklichkeit: von Molekülen zu Zellen, von Zellen zu Gehirnen, von Menschen zu Städten und Märkten. Jede Ebene bringt etwas hervor, das in den Teilen nicht steckt.</p>
@@ -270,106 +288,7 @@
     <p class="meta"><a href="/">emergenz.art</a> · <a href="/ueber/">über</a> · <a href="/neu/">neu</a> · <a href="/kontakt/">kontakt</a> · <a href="/impressum/">impressum</a></p>
   </nav>
 
-<script>
-// Hintergrund: ein Planet aus Knoten, zwischen denen sich langsam Verbindungen bilden.
-// Die Kugel dreht sich kaum merklich; das Netz verdichtet sich, alte Verbindungen
-// verblassen, neue entstehen. Kein Moment, nur Verdichtung.
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas.getContext('2d');
-let W, H, R, CX, CY;
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-  R = Math.min(W, H) * 0.36;
-  CX = W * 0.5; CY = H * 0.52;
-}
-resize();
-window.addEventListener('resize', resize);
-
-const N = 160;
-const nodes = [];
-for (let i = 0; i < N; i++) {
-  // gleichmäßig auf der Kugel (Fibonacci-Gitter)
-  const y = 1 - (i + 0.5) / N * 2, r = Math.sqrt(1 - y * y), phi = i * 2.39996;
-  nodes.push({ x: Math.cos(phi) * r, y, z: Math.sin(phi) * r });
-}
-// mögliche Verbindungen: nahe Nachbarn auf der Kugel
-const pairs = [];
-for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
-  const a = nodes[i], b = nodes[j];
-  const d = Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-  if (d < 0.42) pairs.push({ i, j, life: 0, dir: 0 });
-}
-const MAX_ON = Math.round(pairs.length * 0.55);
-
-let rot = 0;
-function step() {
-  rot += 0.0009;
-  let on = 0;
-  for (const p of pairs) {
-    if (p.dir) { p.life += p.dir * 0.004; if (p.life >= 1) { p.life = 1; p.dir = 0; } if (p.life <= 0) { p.life = 0; p.dir = 0; } }
-    if (p.life > 0) on++;
-  }
-  // neue Verbindung entstehen lassen, bevorzugt an schon vernetzten Knoten
-  if (Math.random() < 0.5) {
-    const p = pairs[Math.floor(Math.random() * pairs.length)];
-    if (p.life === 0 && p.dir === 0 && on < MAX_ON) p.dir = 1;
-  }
-  if (on >= MAX_ON * 0.97 && Math.random() < 0.4) {
-    const p = pairs[Math.floor(Math.random() * pairs.length)];
-    if (p.life === 1) p.dir = -1;
-  }
-}
-
-function proj(n) {
-  const c = Math.cos(rot), s = Math.sin(rot), tilt = 0.35;
-  let x = n.x * c + n.z * s, z = -n.x * s + n.z * c, y = n.y;
-  const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
-  return { x: CX + x * R, y: CY + y2 * R, z: z2 };
-}
-
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  ctx.beginPath();
-  ctx.arc(CX, CY, R, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(232,224,208,0.05)';
-  ctx.lineWidth = 0.8;
-  ctx.stroke();
-  const P = nodes.map(proj);
-  for (const p of pairs) {
-    if (p.life <= 0) continue;
-    const a = P[p.i], b = P[p.j];
-    const depth = (a.z + b.z) / 2;               // vorne heller, hinten schwächer
-    const alpha = p.life * (depth > 0 ? 0.16 : 0.05);
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-    ctx.strokeStyle = depth > 0 ? `rgba(176,96,58,${alpha})` : `rgba(232,224,208,${alpha})`;
-    ctx.lineWidth = 0.7;
-    ctx.stroke();
-  }
-  for (const n of P) {
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, n.z > 0 ? 1.5 : 1, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(232,224,208,${n.z > 0 ? 0.32 : 0.1})`;
-    ctx.fill();
-  }
-}
-
-if (reduce) {
-  for (let i = 0; i < 3000; i++) step();
-  draw();
-} else {
-  for (let i = 0; i < 600; i++) step();   // mit einem schon begonnenen Netz starten
-  let last = 0;
-  function loop(t) {
-    requestAnimationFrame(loop);
-    if (document.hidden || t - last < 40) return;
-    last = t; step(); draw();
-  }
-  requestAnimationFrame(loop);
-}
-</script>
+<script src="/planetare-emergenz/planet.js"></script>
   <script data-goatcounter="https://emergenz.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>
