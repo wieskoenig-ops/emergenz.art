@@ -283,22 +283,33 @@ function draw(){
 /* Läuft nur, solange der Kopf zu sehen ist, mit etwa 30 Bildern pro Sekunde */
 var last=0,sichtbar=true;
 if(window.IntersectionObserver)new IntersectionObserver(function(e){sichtbar=e[e.length-1].isIntersecting;}).observe(kopf);
+/* Nach einer Minute ohne Bewegung läuft die Animation in etwa vier Sekunden aus und
+   steht dann ganz. Maus, Finger, Scrollen, Taste oder Rückkehr zum Tab wecken sie. */
+var RUHE=60000,aktiv=performance.now(),tempo=1,laeuft=false;
+function start(){if(laeuft||reduce)return;laeuft=true;last=performance.now();requestAnimationFrame(frame);}
+function wecken(){if(document.hidden)return;aktiv=performance.now();start();}
+['pointermove','pointerdown','scroll','keydown'].forEach(function(n){window.addEventListener(n,wecken,{passive:true});});
+document.addEventListener('visibilitychange',wecken);
 function frame(ts){
+  var ruhig=performance.now()-aktiv>RUHE;
+  if(ruhig&&tempo<=0){laeuft=false;return;}
   requestAnimationFrame(frame);
-  if(document.hidden||!sichtbar||ts-last<30)return;
+  if(document.hidden||!sichtbar){if(ruhig)tempo=0;return;}
+  if(ts-last<30)return;
   var dt=Math.min(0.04,(ts-last)/1000);last=ts;
-  step(dt);draw();
+  tempo=ruhig?Math.max(0,tempo-dt/4):Math.min(1,tempo+dt/0.6);
+  step(dt*tempo);draw();
 }
 
 resize();
-if(window.ResizeObserver){new ResizeObserver(function(){resize();if(reduce)draw();}).observe(cv);}
-else window.addEventListener('resize',function(){resize();if(reduce)draw();});
+if(window.ResizeObserver){new ResizeObserver(function(){resize();if(reduce||!laeuft)draw();}).observe(cv);}
+else window.addEventListener('resize',function(){resize();if(reduce||!laeuft)draw();});
 
 if(reduce){
   for(var s=0;s<400;s++)step(1/60);
   draw();
 }else{
   for(var s2=0;s2<120;s2++)step(1/60);
-  requestAnimationFrame(frame);
+  start();
 }
 })();
