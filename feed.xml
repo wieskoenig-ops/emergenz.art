@@ -6,7 +6,15 @@
     <atom:link href="https://emergenz.art/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Neue Texte, Würdigungen und Begriffe zu Emergenz, Kipppunkten und Kunst.</description>
     <language>de</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Große Übergänge</title>
+      <link>https://emergenz.art/planetare-emergenz/grosse-uebergaenge/</link>
+      <guid isPermaLink="true">https://emergenz.art/planetare-emergenz/grosse-uebergaenge/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0100</pubDate>
+      <category>planetare emergenz</category>
+      <description>Moleküle werden zur Zelle, Zellen zum Organismus, Organismen zum Staat. Der dritte Hintergrund-Essay prüft, ob der Planet der nächste große Übergang ist, an drei Bedingungen aus der Evolutionsbiologie, und nimmt den stärksten Einwand ernst: Ein Planet vermehrt sich nicht.</description>
+    </item>
     <item>
       <title>Technosphäre</title>
       <link>https://emergenz.art/planetare-emergenz/technosphaere/</link>

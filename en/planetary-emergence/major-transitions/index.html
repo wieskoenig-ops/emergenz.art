@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#000;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Major transitions — Planetary Emergence</title>
+  <meta name="description" content="Molecules become cells, cells become organisms, organisms become colonies. Is the planet the next major transition? A test against the yardsticks of evolutionary biology.">
+  <link rel="canonical" href="https://emergenz.art/en/planetary-emergence/major-transitions/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="emergenz.art">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Major transitions — Planetary Emergence">
+  <meta property="og:description" content="Molecules become cells, cells become organisms, organisms become colonies. Is the planet the next major transition? A test against the yardsticks of evolutionary biology.">
+  <meta property="og:url" content="https://emergenz.art/en/planetary-emergence/major-transitions/">
+  <meta property="og:image" content="https://emergenz.art/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" hreflang="de" href="https://emergenz.art/planetare-emergenz/grosse-uebergaenge/">
+  <link rel="alternate" hreflang="en" href="https://emergenz.art/en/planetary-emergence/major-transitions/">
+  <link rel="alternate" hreflang="x-default" href="https://emergenz.art/planetare-emergenz/grosse-uebergaenge/">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: #000;
+      color: rgba(232,224,208,0.85);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #back {
+      position: fixed;
+      top: clamp(8px,1.6vh,18px); left: clamp(8px,2vw,30px);
+      padding: 0.35em 0.75em;
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: clamp(0.95rem,1.5vw,1.15rem); letter-spacing: 0.28em;
+      color: rgba(232,214,186,0.78); text-transform: lowercase;
+      text-decoration: none; z-index: 60;
+      background: rgba(0,0,0,0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      text-shadow: 0 0 8px #000;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+    #back:hover, #back:focus-visible { color: rgba(240,224,196,1); background: rgba(0,0,0,0.7); }
+    #back::before { content: '← '; letter-spacing: 0; }
+
+    #page-name {
+      position: fixed;
+      top: clamp(10px,2vh,22px); right: clamp(14px,2.5vw,36px);
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(0.65rem,1.1vw,0.9rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase;
+      pointer-events: none; z-index: 30;
+    }
+
+    #content {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(70px,10vh,110px) clamp(24px,5vw,60px) clamp(60px,10vh,100px);
+    }
+
+    .section-label {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.38);
+      text-transform: lowercase;
+      margin-bottom: clamp(2.5rem,6vh,4.5rem);
+    }
+
+    .essay-title {
+      opacity: 0;
+      animation: rise 1s ease 0.1s forwards;
+      margin-bottom: clamp(2rem,4vh,3rem);
+    }
+
+    .essay-title h1 {
+      font-size: clamp(1.6rem,3vw,2.4rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: rgba(232,224,208,0.92);
+      line-height: 1.3;
+      margin-bottom: 0.6em;
+    }
+
+    .essay-title .subtitle {
+      font-size: clamp(0.88rem,1.4vw,1.05rem);
+      font-style: italic;
+      letter-spacing: 0.06em;
+      color: rgba(232,224,208,0.42);
+      line-height: 1.6;
+    }
+
+    .block {
+      margin-bottom: clamp(2.5rem,5vh,4rem);
+      opacity: 0;
+      animation: rise 0.9s ease forwards;
+    }
+    .block:nth-of-type(1) { animation-delay: 0.3s; }
+    .block:nth-of-type(2) { animation-delay: 0.4s; }
+    .block:nth-of-type(3) { animation-delay: 0.5s; }
+    .block:nth-of-type(4) { animation-delay: 0.6s; }
+    .block:nth-of-type(5) { animation-delay: 0.7s; }
+    .block:nth-of-type(6) { animation-delay: 0.8s; }
+    .block:nth-of-type(7) { animation-delay: 0.9s; }
+    .block:nth-of-type(8) { animation-delay: 1.0s; }
+    .block:nth-of-type(9) { animation-delay: 1.1s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .block h2 {
+      font-size: clamp(1.35rem,2.4vw,1.85rem);
+      letter-spacing: 0.18em;
+      color: rgba(232,224,208,0.92);
+      text-transform: lowercase;
+      font-weight: 400;
+      margin-bottom: clamp(0.9rem,2vh,1.4rem);
+    }
+
+    .roman {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.25);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5em;
+    }
+
+    .block p {
+      font-size: clamp(1.05rem,1.7vw,1.25rem);
+      line-height: 2;
+      letter-spacing: 0.04em;
+      color: rgba(232,224,208,0.75);
+      margin-bottom: 1.2em;
+    }
+    .block p:last-child { margin-bottom: 0; }
+    .block p em { font-style: italic; color: rgba(232,224,208,0.95); }
+    .block p strong { font-weight: 400; color: rgba(232,224,208,0.92); }
+
+    .block.coda p { color: rgba(232,224,208,0.82); }
+
+    /* Hervorgehobene Aussage */
+    .block.statement {
+      padding-left: clamp(1.2rem,2.5vw,2.2rem);
+      border-left: 0.5px solid rgba(232,224,208,0.22);
+    }
+    .block.statement p {
+      font-style: italic;
+      color: rgba(232,224,208,0.88);
+      font-size: clamp(1.1rem,1.9vw,1.4rem);
+    }
+
+    .rule {
+      border: none;
+      border-top: 0.5px solid rgba(232,224,208,0.08);
+      margin: clamp(2rem,4vh,3rem) 0;
+      opacity: 0;
+      animation: rise 0.9s ease 1.2s forwards;
+    }
+
+    /* Quellen */
+    .quellen {
+      opacity: 0;
+      animation: rise 0.9s ease 1.25s forwards;
+    }
+
+    .quellen h3 {
+      font-size: clamp(0.68rem,1vw,0.82rem);
+      letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.35);
+      text-transform: lowercase;
+      font-weight: 300;
+      margin-bottom: clamp(1rem,2vh,1.5rem);
+    }
+
+    .quellen ul {
+      list-style: none;
+    }
+
+    .quellen li {
+      font-size: clamp(0.78rem,1.1vw,0.92rem);
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.32);
+      margin-bottom: 0.85em;
+      padding-left: 1.2em;
+      position: relative;
+    }
+    .quellen li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: rgba(232,224,208,0.2);
+    }
+
+    .quellen li a {
+      color: rgba(232,224,208,0.28);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .quellen li a:hover { color: rgba(232,224,208,0.7); }
+  
+    .fassung {
+      margin-top: 0.9em;
+      font-size: clamp(0.8rem,1.15vw,0.95rem);
+      letter-spacing: 0.06em;
+      color: rgba(232,224,208,0.38);
+    }
+    .fassung a, .einordnung a, .block p a {
+      color: #c8784f; text-decoration: none;
+      border-bottom: 0.5px solid rgba(200,120,79,0.4);
+      transition: color 0.3s ease;
+    }
+    .fassung a:hover, .einordnung a:hover, .block p a:hover { color: #e0956b; }
+    .einordnung {
+      margin-bottom: clamp(2.5rem,5vh,4rem);
+      padding: 1rem 1.2rem;
+      border: 0.5px solid rgba(232,224,208,0.12);
+      background: rgba(0,0,0,0.35);
+      opacity: 0; animation: rise 0.9s ease 0.2s forwards;
+    }
+    .einordnung p {
+      font-size: clamp(0.95rem,1.45vw,1.08rem);
+      line-height: 1.8; letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.62);
+    }
+    .einordnung strong { font-weight: 400; color: rgba(232,224,208,0.85); }
+    .block:nth-of-type(10), .block:nth-of-type(11) { animation-delay: 1.1s; }
+    .aenderungen {
+      margin-top: clamp(1rem,3vh,2rem);
+      opacity: 0; animation: rise 0.9s ease 1.2s forwards;
+    }
+    .aenderungen h3 {
+      font-size: clamp(0.68rem,1vw,0.82rem); letter-spacing: 0.35em;
+      color: rgba(232,224,208,0.35); text-transform: lowercase; font-weight: 300;
+      margin-bottom: clamp(1rem,2vh,1.5rem);
+    }
+    .aenderungen ul { list-style: none; }
+    .aenderungen li {
+      font-size: clamp(0.85rem,1.2vw,1rem); line-height: 1.75; letter-spacing: 0.03em;
+      color: rgba(232,224,208,0.5); margin-bottom: 0.6em;
+      padding-left: 1.2em; position: relative;
+    }
+    .aenderungen li::before { content: '·'; position: absolute; left: 0; color: rgba(232,224,208,0.3); }
+    #label-name {
+      margin-top: clamp(3rem, 8vh, 5rem);
+      text-align: right; font-weight: 300;
+      font-size: clamp(0.75rem, 1.3vw, 1rem); letter-spacing: 0.28em;
+      color: #b0603a; text-transform: lowercase; user-select: none;
+    }
+
+    .tabelle { overflow-x: auto; margin: 1.6em 0; }
+    .tabelle table { width: 100%; border-collapse: collapse; font-family: Literata, Georgia, serif; font-size: clamp(0.78rem,1.05vw,0.9rem); line-height: 1.55; }
+    .tabelle th { text-align: left; font-weight: 400; letter-spacing: 0.08em; color: rgba(232,224,208,0.5);
+      border-bottom: 0.5px solid rgba(232,224,208,0.25); padding: 0.5em 0.8em 0.5em 0; }
+    .tabelle td { vertical-align: top; color: rgba(232,224,208,0.7); padding: 0.55em 0.8em 0.55em 0;
+      border-bottom: 0.5px solid rgba(232,224,208,0.08); }
+    .tabelle tr.hervor td { color: #d68e68; }
+    ol.bedingungen { margin: 1.2em 0 1.4em 1.4em; }
+    ol.bedingungen li { font-family: Literata, Georgia, serif; font-size: clamp(0.95rem,1.35vw,1.08rem); margin-bottom: 0.8em; line-height: 1.8; color: rgba(232,224,208,0.78); }
+    ol.bedingungen li::marker { color: #c8784f; }
+    ol.bedingungen strong { font-weight: 400; color: rgba(232,224,208,0.92); }
+  </style>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <a id="back" href="/en/planetary-emergence/">planetary emergence</a>
+  <div id="page-name">major transitions</div>
+
+  <div id="content">
+
+    <p class="lang-switch"><a href="/planetare-emergenz/grosse-uebergaenge/" hreflang="de" lang="de">deutsch</a></p>
+
+    <div class="section-label">planetary emergence · major transitions</div>
+
+    <div class="essay-title">
+      <h1>Major transitions</h1>
+      <p class="subtitle">How individuals keep becoming<br>a whole</p>
+      <p class="fassung">December 2026</p>
+    </div>
+
+    <div class="einordnung">
+      <p><strong>Where this fits.</strong> <a href="/en/planetary-cognition/">Planetary Cognition</a> claims that something whole is emerging on Earth. This essay tests that claim against the yardstick evolutionary biology developed for the earlier major transitions. For the most part it is a synthesis of known positions. My own additions are the condensation into three conditions, the assessments in the second table and the paragraphs in the first person. They are speculation and should be read as such. The case against is in section V. How these texts are made is explained <a href="/en/planetary-emergence/#how-made">on the overview page</a>.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">I</span>
+      <h2>the recurring pattern</h2>
+      <p>The history of life is not the history of ever larger individuals. It is the history of individuals that stop being individuals. Molecules become cells, cells become organisms, organisms become colonies. Each time the same thing happens: what used to live and reproduce on its own can now do so only as part of a whole.</p>
+      <p>This essay follows the pattern and asks whether we are standing in the middle of its next repetition. The thesis: planetary emergence would not be an unprecedented phenomenon but the next major transition. That is exactly why it can be tested soberly, with the yardsticks biology has applied to the earlier transitions.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">II</span>
+      <h2>the transitions of evolution</h2>
+      <p>In 1995 John Maynard Smith and Eörs Szathmáry described eight such transitions. Szathmáry revised the list in 2015: sex was downgraded as a major transition, plastids were added. The basic figure stayed the same.</p>
+      <div class="tabelle">
+        <table>
+          <thead><tr><th>No.</th><th>Before</th><th>After</th><th>What the parts give up</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Replicating molecules</td><td>Molecules in compartments, protocells</td><td>free access to their products</td></tr>
+            <tr><td>2</td><td>Independent replicators</td><td>Chromosomes</td><td>the separate reproduction of genes</td></tr>
+            <tr><td>3</td><td>RNA as gene and enzyme</td><td>DNA and protein</td><td>the double role of storage and catalysis</td></tr>
+            <tr class="hervor"><td>4</td><td>Prokaryotes</td><td>Eukaryotes with organelles</td><td>the independence of the symbionts</td></tr>
+            <tr><td>5</td><td>Asexual clones</td><td>Sexual populations</td><td>the purity of their own lineage</td></tr>
+            <tr><td>6</td><td>Single cells</td><td>Multicellular organisms with differentiated cells</td><td>their own reproduction</td></tr>
+            <tr><td>7</td><td>Solitary animals</td><td>Colonies with castes</td><td>the workers’ own reproduction</td></tr>
+            <tr><td>8</td><td>Primate groups</td><td>Societies with language</td><td>private experience</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The fourth row is endosymbiosis, the idea Lynn Margulis fought for until it was accepted. Mitochondria were once free-living bacteria. Today they cannot live without the cell, and the cell cannot live without them.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">III</span>
+      <h2>what every transition costs</h2>
+      <p>The table shows that every transition follows the same bargain. The parts give up independence and in return gain something they could never reach alone. Three conditions recur.</p>
+      <ol class="bedingungen">
+        <li><strong>The parts lose the ability to exist on their own.</strong> Cell and mitochondrion, worker and colony, liver cell and body can no longer be separated without one of them dying.</li>
+        <li><strong>Conflict is restrained.</strong> A whole only arises where cheats are contained: genes that multiply at the genome’s expense, cells that break out of the tissue as a tumour, workers that lay eggs of their own. Recent research describes the transitions as the path along which cooperation becomes a new unit of evolution.</li>
+        <li><strong>A new unit of reproduction appears.</strong> Szathmáry stresses that new units of reproduction arise in the transitions, and that they require high fidelity of transmission. In addition, every transition changes how information is stored and passed on.</li>
+      </ol>
+      <p>For me the third condition is not a footnote but the core. Information is physical. In 1961 Rolf Landauer showed that erasing a single bit costs a minimum amount of energy and produces heat. Information does not hover above matter; it sits in it: in the base sequence of DNA, in the connections between nerve cells, in letters on paper, in charges on a chip.</p>
+      <p>If every major transition changes how information is stored and passed on, then each time it also changes the matter that holds the new whole together. The new store is not a tool the whole acquires. It is part of its body. That is why I think it possible that data centres, cables, satellites and observing networks are not the background music of a planetary transition but its material. This connects to two texts in this section: <a href="/en/planetary-emergence/selfish-information/">Selfish Information</a>, which sees the pattern itself as the replicator, and <a href="/en/planetary-emergence/technosphere/">Technosphere</a> as its carrier.</p>
+      <p>No transition was an event. None had a day on which the parts decided to become a whole. It is only recognised in hindsight, once the dependence can no longer be undone.</p>
+    </div>
+
+    <div class="block statement">
+      <p>A transition is only recognised in hindsight, once the dependence can no longer be undone.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">IV</span>
+      <h2>the next transition: the planet</h2>
+      <p>In 2022 Adam Frank, David Grinspoon and Sara Walker asked exactly this question. They define planetary intelligence as the acquisition and application of collective knowledge at planetary scale, woven into the functioning of the coupled planetary systems. Technological intelligence would then not be something that happens on a planet but something that happens with it, the way a transition happens with its parts rather than beside them.</p>
+      <p>Their verdict on the present is sober. Earth has an immature technosphere: connected by communication, transport and technology, but without the ability to respond in the interest of the whole. There is intelligence on Earth, but not yet planetary intelligence.</p>
+      <p>Holding this verdict against the three conditions gives a mixed picture. The assessments are my own:</p>
+      <div class="tabelle">
+        <table>
+          <thead><tr><th>Condition</th><th>Where we stand</th></tr></thead>
+          <tbody>
+            <tr><td>Parts can no longer exist on their own</td><td>Largely met: food, energy, communication and finance are globally intertwined</td></tr>
+            <tr><td>Conflict is restrained</td><td>Barely met: states and corporations act like independent replicators</td></tr>
+            <tr><td>New form of information and reproduction</td><td>Emerging: observing networks, models and feedback into policy. There is no reproduction at the planetary level</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>This is the situation earlier transitions also went through before anyone could call them that: the dependence is there, the containment of conflict is missing.</p>
+      <p>If one of the earlier transitions can serve as a template, for me it is not the termite colony but the fourth row of the table: endosymbiosis. There, something that came from outside was taken inside. It took over a task the host could not manage alone, the generation of energy. Over time the two became dependent on each other, and the mitochondrion handed most of its genes over to the nucleus.</p>
+      <p>Who plays which role in this picture is open. In <a href="/en/planetary-emergence/cell-without-a-brain/">The Cell without a Brain</a> we stand in the place of the mitochondrion: specialised organelles in a whole larger than ourselves. The picture can also be turned around. Then artificial intelligence would be the next mitochondrion. It, too, came from outside as a tool; it, too, takes over a task the parts can no longer manage alone, the processing of the information a planet gathers about itself. And here, too, a dependence is growing that becomes harder to undo every year.</p>
+      <p>The comparison has limits. The bacteria that became mitochondria were living things that reproduced; AI does not reproduce by its own power. And which of the two readings holds is decided, of all places, by the second condition. Endosymbiosis became stable because the guest gave up control over its own reproduction. Who takes that step in a planetary transition, technology or we, seems to me the real question.</p>
+    </div>
+
+    <div class="block">
+      <span class="roman">V</span>
+      <h2>the strongest objection</h2>
+      <p>Evolutionary biology has rejected this idea once before, in the case of the Gaia hypothesis. In 1981 and 1982 Ford Doolittle and Richard Dawkins argued that a planet is a population of one. Without competition between planets and without reproduction there is no natural selection, and so no adaptation at the planetary level. Doolittle sharpened this again in 2025: Gaia has, in the philosopher Peter Godfrey-Smith’s phrase, too many parents to evolve by the rules of selection.</p>
+      <p>The objection hits the third condition hard: every earlier transition created a new unit of reproduction. A planet does not reproduce.</p>
+      <p>Timothy Lenton and colleagues offer an answer. They show that selection can work through differential persistence alone, without replication. Systems that destabilise their environment disappear. Systems with stabilising feedbacks remain and accumulate further stabilising properties. That explains stability, but not yet adaptation in the strict sense, and it remains open whether persistence is enough to found a transition.</p>
+      <p>It is worth noting where Doolittle himself now points. In the same 2025 paper he names three ways in which Gaia would make sense after all, among them Lenton’s differential persistence. Another he calls “It’s the song, not the singers”: what is selected is not the singers but the song they carry on, that is, the patterns and processes rather than the species that happen to perform them. This is close to the core thesis of this section, that the real replicator is information itself.</p>
+      <p>The counter-argument deserves a text of its own; it is in preparation as the sixth essay in this section. Here it is enough to note that it does not settle the question of the planet but sharpens it: what we are looking for is not the planet as a living being, but a new degree of cohesion without reproduction.</p>
+    </div>
+
+    <div class="block statement">
+      <p>What we are looking for is not the planet as a living being, but a new degree of cohesion without reproduction.</p>
+    </div>
+
+    <div class="block coda">
+      <span class="roman">VI</span>
+      <h2>coda: a transition, not an event</h2>
+      <p>The transitions of the past would have warned no one. There was no moment at which the first mitochondria “arrived”, and no one who proclaimed the first termite colony. Whoever stands in the middle of a transition sees individuals binding more tightly and cannot say when that becomes a whole.</p>
+      <p>That is why the question whether the planet is “waking up” is badly put. Three test questions are more useful:</p>
+      <ol class="bedingungen">
+        <li>Can the parts still exist on their own?</li>
+        <li>Is the conflict between them contained, or is it harvested?</li>
+        <li>Is a new form of storing and passing on information emerging?</li>
+      </ol>
+      <p>The present answers the first question largely with no, the second with not yet, the third with perhaps. That is not a forecast. It is the description of a situation every earlier transition went through before it was given a name in hindsight.</p>
+      <p>I believe this is the real reason we could miss the transition. We are waiting for an event: a breakthrough, an awakening, a headline. Transitions do not make headlines. They happen quietly, as a dependence that each year becomes a little harder to reverse.</p>
+      <p>If the planet becomes a whole, it will not be on a day one could celebrate or fear. It will be in a decade that only in hindsight turns out to be the one after which there was no way back.</p>
+    </div>
+
+    <hr class="rule">
+
+    <div class="quellen">
+      <h3>sources &amp; further reading</h3>
+      <ul>
+        <li>As of December 2026. Abstracts and summaries were evaluated, not the full texts.</li>
+        <li>Maynard Smith, J. &amp; Szathmáry, E. (1995): <em>The Major Transitions in Evolution.</em> Oxford University Press.</li>
+        <li>Szathmáry, E. (2015): Toward major evolutionary transitions theory 2.0. <em>PNAS</em> 112(33). <a href="https://doi.org/10.1073/pnas.1421398112" target="_blank" rel="noopener">DOI: 10.1073/pnas.1421398112</a></li>
+        <li>West, S. A., Fisher, R. M., Gardner, A. &amp; Kiers, E. T. (2015): Major evolutionary transitions in individuality. <em>PNAS</em> 112(33). <a href="https://doi.org/10.1073/pnas.1421402112" target="_blank" rel="noopener">DOI: 10.1073/pnas.1421402112</a></li>
+        <li>Margulis, L. (1970): <em>Origin of Eukaryotic Cells.</em> Yale University Press.</li>
+        <li>Landauer, R. (1961): Irreversibility and Heat Generation in the Computing Process. <em>IBM Journal of Research and Development</em> 5(3), 183–191. — See also: Landauer, R. (1991): Information is Physical. <em>Physics Today</em> 44(5), 23–29.</li>
+        <li>Frank, A., Grinspoon, D. &amp; Walker, S. (2022): Intelligence as a planetary scale process. <em>International Journal of Astrobiology</em> 21(2). <a href="https://doi.org/10.1017/S147355042100029X" target="_blank" rel="noopener">DOI: 10.1017/S147355042100029X</a></li>
+        <li>Doolittle, W. F. (1981): Is Nature really motherly? <em>CoEvolution Quarterly</em>, Spring, 58–63. — Dawkins, R. (1982): <em>The Extended Phenotype.</em> Oxford University Press, 234–237.</li>
+        <li>Doolittle, W. F. (2025): Darwinizing Gaia: conceptual approaches. <em>Philosophical Transactions of the Royal Society B</em> 380. <a href="https://doi.org/10.1098/rstb.2024.0089" target="_blank" rel="noopener">DOI: 10.1098/rstb.2024.0089</a></li>
+        <li>Lenton, T. M., Daines, S. J., Dyke, J. G. et al. (2018): Selection for Gaia across Multiple Scales. <em>Trends in Ecology &amp; Evolution</em> 33(8). <a href="https://doi.org/10.1016/j.tree.2018.05.006" target="_blank" rel="noopener">DOI: 10.1016/j.tree.2018.05.006</a></li>
+        <li>Lenton, T. M., Kohler, T. A., Marquet, P. A. et al. (2021): Survival of the Systems. <em>Trends in Ecology &amp; Evolution</em> 36(4). <a href="https://doi.org/10.1016/j.tree.2020.12.003" target="_blank" rel="noopener">DOI: 10.1016/j.tree.2020.12.003</a></li>
+      </ul>
+    </div>
+
+    <div id="label-name">mkoenighaus</div>
+
+  </div>
+
+  <nav class="site-footer" aria-label="Sections">
+    <ul>
+      <li><a href="/en/planetary-emergence/">planetary emergence</a></li>
+      <li><a href="/en/planetary-cognition/">planetary cognition</a></li>
+      <li><a href="/en/planetary-emergence/selfish-information/">selfish information</a></li>
+      <li><a href="/en/planetary-emergence/major-transitions/" aria-current="page">major transitions</a></li>
+      <li><a href="/en/planetary-emergence/technosphere/">technosphere</a></li>
+      <li><a href="/en/planetary-emergence/cell-without-a-brain/">the cell without a brain</a></li>
+    </ul>
+    <p class="meta"><a href="/" hreflang="de">emergenz.art (deutsch)</a> · <a href="/en/planetary-emergence/#how-made">how these texts are made</a> · <a href="/kontakt/" hreflang="de">contact</a> · <a href="/impressum/" hreflang="de">imprint</a></p>
+  </nav>
+
+
+<script>
+// Hintergrund: Einzelne werden zum Ganzen, zweimal hintereinander.
+// Freie Punkte treiben umher, sammeln sich langsam in Zellen mit feiner Membran,
+// dann rücken die Zellen zusammen, und eine größere Membran legt sich um alle.
+// Der Übergang hat keinen Moment: alles geschieht allmählich, und er läuft nicht zurück.
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, C, R;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const CREAM = [232, 224, 208], RUST = [176, 96, 58];
+const col = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+
+const NC = 7, PER = 14;
+let cells = [], dots = [], frame = 0;
+// Dauer in Bildern (etwa 24 pro Sekunde)
+const T1 = 24 * 40, T2 = 24 * 80;
+
+function setup() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  C = { x: W * 0.5, y: H * 0.5 };
+  R = Math.min(W, H) * 0.30;
+  cells = Array.from({ length: NC }, (_, k) => {
+    const a = (k / NC) * Math.PI * 2 + rnd(-0.2, 0.2);
+    const home = { x: rnd(W * 0.12, W * 0.88), y: rnd(H * 0.15, H * 0.85) };
+    return { a, home, x: home.x, y: home.y, r: Math.min(W, H) * 0.055, ph: rnd(0, 6.28) };
+  });
+  dots = [];
+  for (let k = 0; k < NC; k++) for (let i = 0; i < PER; i++) {
+    dots.push({ c: k, x: rnd(0, W), y: rnd(0, H), vx: rnd(-0.3, 0.3), vy: rnd(-0.3, 0.3),
+                o: rnd(0, 6.28), d: rnd(0.25, 0.85) });
+  }
+}
+setup();
+window.addEventListener('resize', setup);
+
+function step() {
+  frame++;
+  const g1 = ease(frame / T1);               // Einzelne → Zellen
+  const g2 = ease((frame - T1) / (T2 - T1)); // Zellen → Ganzes
+  for (const c of cells) {
+    const tx = C.x + Math.cos(c.a + frame * 0.00025) * R;
+    const ty = C.y + Math.sin(c.a + frame * 0.00025) * R;
+    c.x = c.home.x + (tx - c.home.x) * g2 + Math.sin(frame * 0.004 + c.ph) * 6 * (1 - g2);
+    c.y = c.home.y + (ty - c.home.y) * g2 + Math.cos(frame * 0.003 + c.ph) * 6 * (1 - g2);
+  }
+  for (const p of dots) {
+    const c = cells[p.c];
+    const ox = Math.cos(p.o + frame * 0.006) * c.r * p.d;
+    const oy = Math.sin(p.o + frame * 0.006) * c.r * p.d;
+    // freie Drift, mit wachsender Bindung zur eigenen Zelle
+    p.vx += rnd(-0.04, 0.04); p.vy += rnd(-0.04, 0.04);
+    p.vx *= 0.97; p.vy *= 0.97;
+    p.x += p.vx * (1 - g1); p.y += p.vy * (1 - g1);
+    if (p.x < 0) p.x += W; if (p.x > W) p.x -= W;
+    if (p.y < 0) p.y += H; if (p.y > H) p.y -= H;
+    const k = 0.004 + 0.05 * g1;
+    p.x += (c.x + ox - p.x) * k * g1;
+    p.y += (c.y + oy - p.y) * k * g1;
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  const g1 = ease(frame / T1), g2 = ease((frame - T1) / (T2 - T1));
+  // äußere Membran des Ganzen
+  if (g2 > 0) {
+    ctx.beginPath();
+    ctx.arc(C.x, C.y, R + cells[0].r * 1.7 + Math.sin(frame * 0.01) * 2, 0, Math.PI * 2);
+    ctx.strokeStyle = col(RUST, 0.22 * g2);
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    // feine Verbindungen zwischen benachbarten Zellen
+    for (let k = 0; k < NC; k++) {
+      const a = cells[k], b = cells[(k + 1) % NC];
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = col(CREAM, 0.06 * g2); ctx.lineWidth = 0.5; ctx.stroke();
+    }
+  }
+  // Zellmembranen
+  for (const c of cells) {
+    if (g1 <= 0) break;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r * 1.15 + Math.sin(frame * 0.02 + c.ph) * 1.2, 0, Math.PI * 2);
+    ctx.strokeStyle = col(CREAM, 0.13 * g1);
+    ctx.lineWidth = 0.6;
+    ctx.stroke();
+  }
+  // Punkte
+  for (const p of dots) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+    ctx.fillStyle = col(CREAM, 0.28 + 0.12 * g1);
+    ctx.fill();
+  }
+}
+
+if (reduce) {
+  frame = T2;
+  for (let i = 0; i < 400; i++) step();
+  draw();
+} else {
+  let last = 0;
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (document.hidden || t - last < 40) return;   // etwa 24 Bilder pro Sekunde
+    last = t;
+    step(); draw();
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+  <script data-goatcounter="https://emergenz.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
